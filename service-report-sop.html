@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>服务报告 SOP · Service Report SOP</title>
+<title>Service Report SOP</title>
 <style>
   :root { --ink:#1d2433; --quiet:#5b6577; --line:#d9dee7; --accent:#0b5cad; --bg:#f4f6fa; --ok:#1b7f3b; --bad:#b3261e; }
   * { box-sizing:border-box; }
@@ -103,6 +103,9 @@
   .pitem img { width:100%; height:100%; object-fit:contain; }
   .pitem .x { position:absolute; top:4px; right:4px; width:32px; height:32px; padding:0; border-radius:50%; background:rgba(0,0,0,.65); color:#fff; border:none; font-size:18px; line-height:1; }
   .addbtn { display:block; margin-top:8px; text-align:center; padding:10px; border:2px dashed #9aa6bb; border-radius:8px; color:var(--accent); cursor:pointer; font-size:14px; }
+  .bi .zh, .bi .en { display:inline !important; margin:0 !important; font-size:inherit !important; color:inherit !important; }
+  body.only-zh .bi .en { display:none !important; }
+  body.only-en .bi .zh { display:none !important; }
   @media print {
     body { background:#fff; }
     .noprint { display:none !important; }
@@ -114,11 +117,11 @@
 
 <!-- 页头 -->
 <div class="card">
-  <a class="home noprint" href="index.html">← 返回首页 Home</a>
-  <h1>服务报告 SOP</h1>
-  <p class="sub">Service Report SOP · CassaGuard Mist Wizard / Mist Wizard Pro</p>
+  <a class="home noprint" href="index.html"><span class="bi"><span class="zh">← 返回首页</span> <span class="en">← Home</span></span></a>
+  <h1><span class="bi"><span class="zh">服务报告 SOP</span> <span class="en">Service Report SOP</span></span></h1>
+  <p class="sub">CassaGuard Mist Wizard / Mist Wizard Pro</p>
   <div class="bar noprint">
-    <button id="b-both" class="on" onclick="setLang('both')">中文 + English</button>
+    <button id="b-both" class="on" onclick="setLang('both')"><span class="bi"><span class="zh">中文 +</span> <span class="en">English</span></span></button>
     <button id="b-zh" onclick="setLang('zh')">中文</button>
     <button id="b-en" onclick="setLang('en')">English</button>
   </div>
@@ -126,31 +129,31 @@
 
 <!-- 报告资料 -->
 <div class="card">
-  <h2>报告资料 Report Details</h2>
+  <h2><span class="bi"><span class="zh">报告资料</span> <span class="en">Report Details</span></span></h2>
   <div class="grid">
-    <label class="f">机器编号 Machine ID（文件名 · file name）<input type="text" data-f="f-mid" placeholder="例如 QW-WS-11857"></label>
-    <label class="f">服务日期 Service date（文件名 · file name）<input type="date" data-f="f-date"></label>
-    <label class="f">第几次服务 Visit number（每月一次 monthly）<input type="number" min="1" inputmode="numeric" data-f="f-visit" placeholder="例如 3"></label>
-    <label class="f">型号 Model
+    <label class="f"><span class="bi"><span class="zh">机器编号（文件名）</span> <span class="en">Machine ID (file name)</span></span><input type="text" data-f="f-mid" data-ph="例如 QW-WS-11857|e.g. QW-WS-11857"></label>
+    <label class="f"><span class="bi"><span class="zh">服务日期（文件名）</span> <span class="en">Service date (file name)</span></span><input type="date" data-f="f-date"></label>
+    <label class="f"><span class="bi"><span class="zh">第几次服务（每月一次）</span> <span class="en">Visit number (monthly)</span></span><input type="number" min="1" inputmode="numeric" data-f="f-visit" data-ph="例如 3|e.g. 3"></label>
+    <label class="f"><span class="bi"><span class="zh">型号</span> <span class="en">Model</span></span>
       <select data-f="f-model"><option value="">--</option><option>MW-4-750 (Mist Wizard, 750 W)</option><option>MW-4-1500 (Mist Wizard Pro, 1,500 W)</option></select></label>
-    <label class="f">技术员 Technician<input type="text" data-f="f-tech"></label>
-    <label class="f">客户名称 Customer<input type="text" data-f="f-cust"></label>
-    <label class="f">客户联系人 Customer contact (PIC)<input type="text" data-f="f-pic"></label>
-    <label class="f" style="grid-column:1/-1">服务地点 Site address<input type="text" data-f="f-site"></label>
-    <label class="f">到达时间 Arrival<input type="time" data-f="f-arr"></label>
-    <label class="f">离开时间 Departure<input type="time" data-f="f-dep"></label>
+    <label class="f"><span class="bi"><span class="zh">技术员</span> <span class="en">Technician</span></span><input type="text" data-f="f-tech"></label>
+    <label class="f"><span class="bi"><span class="zh">客户名称</span> <span class="en">Customer</span></span><input type="text" data-f="f-cust"></label>
+    <label class="f"><span class="bi"><span class="zh">客户联系人</span> <span class="en">Customer contact (PIC)</span></span><input type="text" data-f="f-pic"></label>
+    <label class="f" style="grid-column:1/-1"><span class="bi"><span class="zh">服务地点</span> <span class="en">Site address</span></span><input type="text" data-f="f-site"></label>
+    <label class="f"><span class="bi"><span class="zh">到达时间</span> <span class="en">Arrival</span></span><input type="time" data-f="f-arr"></label>
+    <label class="f"><span class="bi"><span class="zh">离开时间</span> <span class="en">Departure</span></span><input type="time" data-f="f-dep"></label>
   </div>
   <p class="sub" id="rnoHint" style="margin-top:10px"></p>
 </div>
 
 <!-- 一、出发前 -->
 <div class="card">
-  <h2>一、出发前 Before the Visit</h2>
+  <h2><span class="bi"><span class="zh">一、出发前</span> <span class="en">Before the Visit</span></span></h2>
 
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">到访前一晚，用清水对管路和喷嘴预喷清洗一次，把残留药剂冲掉。</span>
     <span class="en">The night before the visit, pre-spray the lines and nozzles with clean water to flush out residual chemical.</span>
-    <label class="tick"><input type="checkbox" data-c="c-prespray"><span><span class="zh">已完成 Done</span></span></label>
+    <label class="tick"><input type="checkbox" data-c="c-prespray"><span><span class="zh">已完成</span><span class="en">Done</span></span></label>
   </div></div>
 
   <div class="step"><div class="no">2</div><div class="body">
@@ -187,7 +190,7 @@
 
 <!-- 二、到场 -->
 <div class="card">
-  <h2>二、到场 On Arrival</h2>
+  <h2><span class="bi"><span class="zh">二、到场</span> <span class="en">On Arrival</span></span></h2>
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">联系客户负责人，说明今天的工作内容。</span>
     <span class="en">Meet the customer's contact and explain today's work.</span>
@@ -201,87 +204,87 @@
 
 <!-- 三、保养与检查 -->
 <div class="card">
-  <h2>三、保养与检查 Maintenance &amp; Inspection</h2>
+  <h2><span class="bi"><span class="zh">三、保养与检查</span> <span class="en">Maintenance &amp; Inspection</span></span></h2>
 <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">读数：压力、累计运行时间、保养计时、报警历史。所有读数和报警都拍照记录（最多 5 张）。</span>
     <span class="en">Readings: pressure, run time, maintenance timer, alarm history. Photograph all readings and alarms (up to 5 photos).</span>
-    <div class="grid"><label class="f">压力 Pressure<input type="text" data-f="r-press"></label><label class="f">累计运行时间 Run time (min)<input type="text" data-f="r-hours"></label><label class="f">保养计时 Maintenance timer<input type="text" data-f="r-mtimer"></label><label class="f">报警历史 Alarm history<select data-f="r-alarm"><option value="">--</option><option value="none">无报警 None</option><option value="yes">有报警 Alarms present</option></select></label></div>
+    <div class="grid"><label class="f"><span class="bi"><span class="zh">压力</span> <span class="en">Pressure</span></span><input type="text" data-f="r-press"></label><label class="f"><span class="bi"><span class="zh">累计运行时间</span> <span class="en">Run time (min)</span></span><input type="text" data-f="r-hours"></label><label class="f"><span class="bi"><span class="zh">保养计时</span> <span class="en">Maintenance timer</span></span><input type="text" data-f="r-mtimer"></label><label class="f"><span class="bi"><span class="zh">报警历史</span> <span class="en">Alarm history</span></span><select data-f="r-alarm"><option value="">--</option><option value="none" data-bi="无报警|None">无报警 None</option><option value="yes" data-bi="有报警|Alarms present">有报警 Alarms present</option></select></label></div>
     <div class="slot" data-img="IMG-03" data-max="5" data-title="触屏读数和报警 · Touchscreen readings and alarms"></div>
   </div></div>
 <div class="step"><div class="no">2</div><div class="body">
     <span class="zh">检查清水箱、药剂箱液位。</span>
     <span class="en">Check the clean-water tank and solution tank levels.</span>
-    <div class="row"><div class="t"></div><select data-f="i-tank"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-tank-n" placeholder="备注 Note"></div>
+    <div class="row"><div class="t"></div><select data-f="i-tank"><option value="">--</option><option value="ok" data-bi="正常|OK">正常 OK</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option><option value="na" data-bi="不适用|N/A">不适用 N/A</option></select><input class="note" type="text" data-f="i-tank-n" data-ph="备注|Note"></div>
   </div></div>
 <div class="step"><div class="no">3</div><div class="body">
     <span class="zh">检查机柜内部：渗漏、漏油、油位、电线。有异常才拍照记录（最多 5 张）。</span>
     <span class="en">Inspect the cabinet interior: leaks, oil seepage, oil level, wiring. Photograph only if abnormal (up to 5 photos).</span>
-    <div class="row"><div class="t"></div><select data-f="i-cab"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-cab-n" placeholder="备注 Note"></div>
+    <div class="row"><div class="t"></div><select data-f="i-cab"><option value="">--</option><option value="ok" data-bi="正常|OK">正常 OK</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option><option value="na" data-bi="不适用|N/A">不适用 N/A</option></select><input class="note" type="text" data-f="i-cab-n" data-ph="备注|Note"></div>
     <div class="slot" data-img="IMG-04" data-max="5" data-optional="1" data-title="机柜异常（有才拍） · Cabinet abnormality (only if any)"></div>
   </div></div>
 <div class="step"><div class="no">4</div><div class="body">
     <span class="zh">确认 App 显示机器在线。</span>
     <span class="en">Confirm the app shows the machine online.</span>
-    <div class="row"><div class="t"></div><select data-f="i-app"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-app-n" placeholder="备注 Note"></div>
+    <div class="row"><div class="t"></div><select data-f="i-app"><option value="">--</option><option value="ok" data-bi="正常|OK">正常 OK</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option><option value="na" data-bi="不适用|N/A">不适用 N/A</option></select><input class="note" type="text" data-f="i-app-n" data-ph="备注|Note"></div>
   </div></div>
 <div class="step"><div class="no">5</div><div class="body">
     <span class="zh">更换周期零件。系统按“第几次服务”算出本次要换什么，按下面的提示执行，换完打勾，并拍照作为证明。</span>
     <span class="en">Replace scheduled parts. The page works out what is due from the visit number. Follow the prompts, tick when done and take a photo as proof.</span>
     <div class="dueSum big"></div>
-    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-07" data-optional="1" data-title="滤芯更换 · Filter replaced" style="display:none"></div><div class="due" id="due-filter"></div></div>
-    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-08" data-optional="1" data-title="喷嘴更换 · Nozzles replaced" style="display:none"></div><div class="due" id="due-nozzle"></div></div>
-    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-09" data-optional="1" data-title="泵油更换 · Pump oil replaced" style="display:none"></div><div class="due" id="due-oil"></div></div>
+    <div class="part"><b><span class="bi"><span class="zh">滤芯 · 每 3 个月</span> <span class="en">Filter · every 3 months</span></span></b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-07" data-optional="1" data-title="滤芯更换 · Filter replaced" style="display:none"></div><div class="due" id="due-filter"></div></div>
+    <div class="part"><b><span class="bi"><span class="zh">喷嘴（整套）· 每半年</span> <span class="en">Nozzles (full set) · every 6 months</span></span></b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-08" data-optional="1" data-title="喷嘴更换 · Nozzles replaced" style="display:none"></div><div class="due" id="due-nozzle"></div></div>
+    <div class="part"><b><span class="bi"><span class="zh">泵油 · 每 1 年</span> <span class="en">Pump oil · every 1 year</span></span></b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-09" data-optional="1" data-title="泵油更换 · Pump oil replaced" style="display:none"></div><div class="due" id="due-oil"></div></div>
   </div></div>
 <div class="step"><div class="no">6</div><div class="body">
     <span class="zh">补充药剂，完成后打勾并拍照。</span>
     <span class="en">Top up the chemical. Tick when done and take a photo.</span>
-    <label class="tick"><input type="checkbox" data-c="m-chem"><span><span class="zh">添加完成 Done</span></span></label>
+    <label class="tick"><input type="checkbox" data-c="m-chem"><span><span class="zh">添加完成</span><span class="en">Done</span></span></label>
     <div class="slot" data-img="IMG-06" data-optional="1" data-title="药剂添加 · Chemical added" id="slot-chem" style="display:none"></div>
   </div></div>
 <div class="step"><div class="no">7</div><div class="body">
     <span class="zh">两次整套更换之间，个别喷嘴有问题的，单独清洗或更换，记录在这里。其他更换的零件也记在这里。</span>
     <span class="en">Between full nozzle replacements, clean or replace individual problem nozzles and record them here. Record any other parts replaced too.</span>
-    <div class="grid one"><label class="f">个别喷嘴处理 Individual nozzle work<input type="text" data-f="m-noznote"></label><label class="f">其他更换零件 Other parts replaced<input type="text" data-f="m-other"></label></div>
+    <div class="grid one"><label class="f"><span class="bi"><span class="zh">个别喷嘴处理</span> <span class="en">Individual nozzle work</span></span><input type="text" data-f="m-noznote"></label><label class="f"><span class="bi"><span class="zh">其他更换零件</span> <span class="en">Other parts replaced</span></span><input type="text" data-f="m-other"></label></div>
   </div></div>
 <div class="step"><div class="no">8</div><div class="body">
     <span class="zh">通知客户负责人后再试喷。</span>
     <span class="en">Test spray only after informing the customer's contact.</span>
-    <label class="tick"><input type="checkbox" data-c="s-notified"><span><span class="zh">已通知 Informed</span></span></label>
+    <label class="tick"><input type="checkbox" data-c="s-notified"><span><span class="zh">已通知</span><span class="en">Informed</span></span></label>
   </div></div>
 <div class="step"><div class="no">9</div><div class="body">
     <span class="zh">试喷中和试喷后，沿管路走一圈，检查有无漏水、松脱。</span>
     <span class="en">During and after the test spray, walk the pipeline and check for leaks and loose fittings.</span>
-    <div class="row"><div class="t"></div><select data-f="i-pipe"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-pipe-n" placeholder="备注 Note"></div>
+    <div class="row"><div class="t"></div><select data-f="i-pipe"><option value="">--</option><option value="ok" data-bi="正常|OK">正常 OK</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option><option value="na" data-bi="不适用|N/A">不适用 N/A</option></select><input class="note" type="text" data-f="i-pipe-n" data-ph="备注|Note"></div>
   </div></div>
 <div class="step"><div class="no">10</div><div class="body">
     <span class="zh">试喷时逐个检查喷嘴，看有无堵塞。</span>
     <span class="en">During the test spray, check every nozzle for blockage.</span>
-    <div class="row"><div class="t"></div><select data-f="i-noz"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-noz-n" placeholder="备注 Note"></div>
+    <div class="row"><div class="t"></div><select data-f="i-noz"><option value="">--</option><option value="ok" data-bi="正常|OK">正常 OK</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option><option value="na" data-bi="不适用|N/A">不适用 N/A</option></select><input class="note" type="text" data-f="i-noz-n" data-ph="备注|Note"></div>
   </div></div>
 <div class="step"><div class="no">11</div><div class="body">
     <span class="zh">看喷雾是否均匀、有无漏水，拍照。</span>
     <span class="en">Check that the mist is even and there are no leaks. Take a photo.</span>
-    <div class="grid"><label class="f">喷雾 Mist<select data-f="s-even"><option value="">--</option><option value="ok">均匀 Even</option><option value="fu">需跟进 Follow-up</option></select></label><label class="f">漏水 Leaks<select data-f="s-leak"><option value="">--</option><option value="ok">无漏水 None</option><option value="fu">有漏水 Leak found</option></select></label></div>
+    <div class="grid"><label class="f"><span class="bi"><span class="zh">喷雾</span> <span class="en">Mist</span></span><select data-f="s-even"><option value="">--</option><option value="ok" data-bi="均匀|Even">均匀 Even</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option></select></label><label class="f"><span class="bi"><span class="zh">漏水</span> <span class="en">Leaks</span></span><select data-f="s-leak"><option value="">--</option><option value="ok" data-bi="无漏水|None">无漏水 None</option><option value="fu" data-bi="有漏水|Leak found">有漏水 Leak found</option></select></label></div>
     <div class="slot" data-img="IMG-05" data-title="试喷 · Test spray"></div>
   </div></div>
 </div>
 
 <!-- 六、收尾 -->
 <div class="card">
-  <h2>四、收尾 Wrap-up</h2>
+  <h2><span class="bi"><span class="zh">四、收尾</span> <span class="en">Wrap-up</span></span></h2>
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">记录发现的问题和建议。</span>
     <span class="en">Record any issues found and recommendations.</span>
-    <label class="f" style="margin-top:8px">问题和建议 Issues and recommendations<textarea data-f="w-issues"></textarea></label>
+    <label class="f" style="margin-top:8px"><span class="bi"><span class="zh">问题和建议</span> <span class="en">Issues and recommendations</span></span><textarea data-f="w-issues"></textarea></label>
   </div></div>
   <div class="step"><div class="no">2</div><div class="body">
     <span class="zh">请客户在下面签名，并写上名字和日期。</span>
     <span class="en">Ask the customer to sign below and write their name and date.</span>
     <canvas id="sig"></canvas>
-    <div class="bar noprint" style="margin-top:6px"><button type="button" onclick="clearSig()">清除签名 Clear signature</button></div>
+    <div class="bar noprint" style="margin-top:6px"><button type="button" onclick="clearSig()"><span class="bi"><span class="zh">清除签名</span> <span class="en">Clear signature</span></span></button></div>
     <div class="grid">
-      <label class="f">客户姓名 Customer name<input type="text" data-f="w-custname"></label>
-      <label class="f">日期 Date<input type="date" data-f="w-custdate"></label>
+      <label class="f"><span class="bi"><span class="zh">客户姓名</span> <span class="en">Customer name</span></span><input type="text" data-f="w-custname"></label>
+      <label class="f"><span class="bi"><span class="zh">日期</span> <span class="en">Date</span></span><input type="date" data-f="w-custdate"></label>
     </div>
   </div></div>
   <div class="step"><div class="no">3</div><div class="body">
@@ -292,11 +295,11 @@
 
 <!-- 保存 -->
 <div class="card noprint">
-  <h2>保存 Save</h2>
+  <h2><span class="bi"><span class="zh">保存</span> <span class="en">Save</span></span></h2>
   <div class="bar">
-    <button id="b-folder" onclick="chooseFolder()">1. 选择保存文件夹 Choose folder</button>
-    <button id="b-save" class="primary" onclick="savePdf()">2. 保存为 PDF Save as PDF</button>
-    <button onclick="resetAll()">新一份报告 · 清空 New report / Reset</button>
+    <button id="b-folder" onclick="chooseFolder()"><span class="bi"><span class="zh">1. 选择保存文件夹</span> <span class="en">1. Choose folder</span></span></button>
+    <button id="b-save" class="primary" onclick="savePdf()"><span class="bi"><span class="zh">2. 保存为</span><span class="en">PDF</span> <span class="en">2. Save as PDF</span></span></button>
+    <button onclick="resetAll()"><span class="bi"><span class="zh">新一份报告 · 清空</span> <span class="en">New report / Reset</span></span></button>
   </div>
   <div id="status"></div>
   <div id="shareBox" class="bar"></div>
@@ -330,11 +333,26 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   function status(msg, cls) { var s = $('#status'); s.textContent = msg; s.className = cls || ''; }
   function safeName(s) { return String(s).trim().replace(/[\\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_'); }
 
+  var LANG = 'both';
+  function B(zh, en, nl) { return LANG === 'zh' ? zh : LANG === 'en' ? en : zh + (nl ? '\n' : ' ') + en; }
+  function pick(t) { var a = String(t).split(' · '); return a.length < 2 ? t : (LANG === 'zh' ? a[0] : LANG === 'en' ? a[1] : t); }
+  function SEP() { return LANG === 'en' ? ', ' : '、'; }
+  function applyLang() {
+    $$('[data-bi]').forEach(function (e) { var a = e.getAttribute('data-bi').split('|'); e.textContent = B(a[0], a[1]); });
+    $$('[data-ph]').forEach(function (e) { var a = e.getAttribute('data-ph').split('|'); e.placeholder = B(a[0], a[1]); });
+    $('#b-both').textContent = LANG === 'en' ? 'Chinese + English' : '中文 + English';
+    $('#b-zh').textContent = LANG === 'en' ? 'Chinese' : '中文';
+    $('#b-en').textContent = 'English';
+    document.title = B('服务报告 SOP', 'Service Report SOP');
+  }
   window.setLang = function (m) {
+    LANG = m;
     document.body.classList.remove('only-zh', 'only-en');
     if (m === 'zh') document.body.classList.add('only-zh');
     if (m === 'en') document.body.classList.add('only-en');
     ['both', 'zh', 'en'].forEach(function (k) { $('#b-' + k).classList.toggle('on', k === m); });
+    applyLang();
+    if (window.__relang) window.__relang();
   };
 
   /* ---------- dates ---------- */
@@ -347,34 +365,35 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
   }
   var PARTS = [
-    { key: 'filter', zh: '滤芯', en: 'Filter', months: 3, label: '每 3 个月 · every 3 months' },
-    { key: 'nozzle', zh: '喷嘴', en: 'Nozzles', months: 6, label: '每半年 · every 6 months' },
-    { key: 'oil', zh: '泵油', en: 'Pump oil', months: 12, label: '每 1 年 · every 1 year' }
+    { key: 'filter', zh: '滤芯', en: 'Filter', months: 3 },
+    { key: 'nozzle', zh: '喷嘴', en: 'Nozzles', months: 6 },
+    { key: 'oil', zh: '泵油', en: 'Pump oil', months: 12 }
   ];
   function partInfo(p) {
     var v = parseInt(val('f-visit'), 10) || 0, m = p.months, rep = chk('p-' + p.key + '-rep');
     var due = v > 0 && v % m === 0, nextV = v > 0 ? (Math.floor(v / m) + 1) * m : 0, svc = val('f-date');
     return { v: v, rep: rep, isDue: due, nextV: nextV, nextDate: (v > 0 && svc) ? addMonths(svc, nextV - v) : '' };
   }
+  function nextTxt(i) { return B('第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : ''), 'Visit ' + i.nextV + (i.nextDate ? ' (approx. ' + i.nextDate + ')' : '')); }
   function updateDue() {
     var due = [], v = parseInt(val('f-visit'), 10) || 0;
     PARTS.forEach(function (p) {
       var i = partInfo(p), el = $('#due-' + p.key), bd = $('#st-' + p.key), cls = '', msg = '';
-      el.textContent = v ? '下次更换 Next：第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : '') : '';
-      if (!v) msg = '请先在上面填写“第几次服务” · Enter the visit number above first';
-      else if (i.rep) { cls = 'ok'; msg = '已更换 Replaced ✓'; }
-      else if (i.isDue) { cls = 'due'; msg = '⚠ 本次必须更换 · REPLACE THIS VISIT（第 ' + v + ' 次服务）'; due.push(p.zh); }
-      else if (i.nextV - v === 1) { cls = 'soon'; msg = '下个月（第 ' + i.nextV + ' 次）要换，请备好备件 · Due next visit, bring a spare'; }
-      else { cls = 'ok'; msg = '本次不用换 · Not due（下次第 ' + i.nextV + ' 次服务）'; }
+      el.textContent = v ? B('下次更换：', 'Next replacement: ') + nextTxt(i) : '';
+      if (!v) msg = B('请先在上面填写“第几次服务”', 'Enter the visit number above first');
+      else if (i.rep) { cls = 'ok'; msg = B('已更换 ✓', 'Replaced ✓'); }
+      else if (i.isDue) { cls = 'due'; msg = B('⚠ 本次必须更换（第 ' + v + ' 次服务）', '⚠ REPLACE THIS VISIT (visit ' + v + ')'); due.push(B(p.zh, p.en)); }
       bd.className = 'badge ' + cls; bd.textContent = msg;
       var sl = bd.parentNode.querySelector('.slot'); if (sl) sl.style.display = i.rep ? '' : 'none';
       bd.parentNode.style.display = (v && (i.isDue || i.rep)) ? '' : 'none';
     });
-    var t = !v ? '请先填写“第几次服务” · Enter the visit number first' : due.length ? '本次（第 ' + v + ' 次服务）需要更换 Replace this visit：' + due.join('、') : '本次（第 ' + v + ' 次服务）没有周期零件要换 · No scheduled part due';
+    var t = !v ? B('请先填写“第几次服务”', 'Enter the visit number first')
+      : due.length ? B('本次（第 ' + v + ' 次服务）需要更换：', 'Replace this visit (visit ' + v + '): ') + due.join(SEP())
+      : B('本次（第 ' + v + ' 次服务）没有周期零件要换', 'No scheduled part is due this visit (visit ' + v + ')');
     $('#slot-chem').style.display = chk('m-chem') ? '' : 'none';
     $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
     var mid = val('f-mid'), d = val('f-date');
-    $('#rnoHint').textContent = (mid && d) ? '报告编号 Report No.：' + reportNo() + '　文件名 File：' + fileName() : '';
+    $('#rnoHint').textContent = (mid && d) ? B('报告编号：', 'Report No.: ') + reportNo() + '\u00a0\u00a0' + B('文件名：', 'File: ') + fileName() : '';
   }
   function dstr(d) { return d ? d.replace(/-/g, '') : ''; }
   function reportNo() { return 'SR-' + safeName(val('f-mid')) + '-' + dstr(val('f-date')); }
@@ -401,19 +420,19 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     slots[st.id] = st; render(st);
   }
   function render(st) {
-    var n = st.photos.length, body = '';
+    var n = st.photos.length, body = '', title = esc(pick(st.title));
     if (st.mode === 'sample') {
       body = SAMPLES[st.id] ? '<div class="frame has"><img alt="' + st.id + '" src="' + SAMPLES[st.id] + '"></div>'
-        : '<div class="frame"><b>' + st.id + '</b>' + esc(st.title) + '<br>样图待添加 · Sample not added yet<br>横向 landscape 16:9</div>';
+        : '<div class="frame"><b>' + st.id + '</b>' + title + '<br>' + B('样图待添加', 'Sample not added yet') + '<br>' + B('横向 16:9', 'landscape 16:9') + '</div>';
     } else {
       if (n) body += '<div class="pgrid' + (st.max > 1 ? '' : ' one') + '">' + st.photos.map(function (u, i) { return '<div class="pitem"><img alt="" src="' + u + '"><button type="button" class="x noprint" data-rm="' + i + '">×</button></div>'; }).join('') + '</div>';
       var inp = '<input type="file" accept="image/*" hidden' + (st.max - n > 1 ? ' multiple' : '') + '>';
-      if (!n) body += '<label class="frame click"><b>' + st.id + '</b>' + esc(st.title) + '<br>点击添加你的照片 · Click to add your photo' + (st.max > 1 ? '<br>最多 ' + st.max + ' 张 · up to ' + st.max : '') + inp + '</label>';
-      else if (n < st.max) body += '<label class="addbtn noprint">＋ 添加照片 Add photo (' + n + '/' + st.max + ')' + inp + '</label>';
+      if (!n) body += '<label class="frame click"><b>' + st.id + '</b>' + title + '<br>' + B('点击添加你的照片', 'Click to add your photo') + (st.max > 1 ? '<br>' + B('最多 ' + st.max + ' 张', 'up to ' + st.max) : '') + inp + '</label>';
+      else if (n < st.max) body += '<label class="addbtn noprint">＋ ' + B('添加照片', 'Add photo') + ' (' + n + '/' + st.max + ')' + inp + '</label>';
     }
     st.el.innerHTML = '<div class="tabs noprint">' +
-      '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">样图 Sample</button>' +
-      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">我的照片 My photo' + (n ? (st.max > 1 ? ' (' + n + '/' + st.max + ')' : ' ✓') : '') + '</button></div>' + body;
+      '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">' + B('样图', 'Sample') + '</button>' +
+      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">' + B('我的照片', 'My photo') + (n ? (st.max > 1 ? ' (' + n + '/' + st.max + ')' : ' ✓') : '') + '</button></div>' + body;
     $$('.tabs button', st.el).forEach(function (b) { b.onclick = function () { st.mode = b.getAttribute('data-a'); render(st); }; });
     $$('.pitem .x', st.el).forEach(function (b) { b.onclick = function () { st.photos.splice(+b.getAttribute('data-rm'), 1); render(st); }; });
     $$('input[type=file]', st.el).forEach(function (inp) {
@@ -427,6 +446,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     });
     save();
   }
+  window.__relang = function () { Object.keys(slots).forEach(function (id) { render(slots[id]); }); updateDue(); };
   $$('.slot[data-img]').forEach(buildSlot);
 
   /* ---------- signature ---------- */
@@ -459,7 +479,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     $$('[data-f]').forEach(function (e) { f[e.getAttribute('data-f')] = e.value; });
     $$('[data-c]').forEach(function (e) { c[e.getAttribute('data-c')] = e.checked; });
     Object.keys(slots).forEach(function (id) { if (slots[id].photos.length) ph[id] = slots[id].photos; });
-    return { f: f, c: c, photos: ph, sig: sigData(), logo: logo };
+    return { f: f, c: c, photos: ph, sig: sigData(), lang: LANG };
   }
   function save() { if (!ready) return; clearTimeout(timer); timer = setTimeout(function () { idbSet('draft-sr', collect()).catch(function () {}); }, 400); }
   document.addEventListener('input', function () { updateDue(); save(); });
@@ -470,11 +490,12 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     $$('[data-f]').forEach(function (e) { var k = e.getAttribute('data-f'); if (d.f && d.f[k] != null && d.f[k] !== '') e.value = d.f[k]; });
     $$('[data-c]').forEach(function (e) { var k = e.getAttribute('data-c'); if (d.c && d.c[k]) e.checked = true; });
     Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { var v = d.photos[id]; slots[id].photos = Array.isArray(v) ? v : [v]; slots[id].mode = 'mine'; render(slots[id]); } });
+    if (d.lang && d.lang !== 'both') window.setLang(d.lang);
     if (d.sig) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, cv.clientWidth, cv.clientHeight); sig.has = true; }; im.src = d.sig; }
   }).catch(function () {}).then(function () { ready = true; updateDue(); });
 
   window.resetAll = function () {
-    if (!confirm('清空这份报告的所有内容，开始下一份？\nClear everything in this report and start the next one?')) return;
+    if (!confirm(B('清空这份报告的所有内容，开始下一份？', 'Clear everything in this report and start the next one?', true))) return;
     $$('[data-f]').forEach(function (e) { if (!e.getAttribute('data-keep')) e.value = ''; });
     $$('[data-c]').forEach(function (e) { e.checked = false; });
     Object.keys(slots).forEach(function (id) { slots[id].photos = []; slots[id].mode = 'sample'; render(slots[id]); });
@@ -482,59 +503,62 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   };
 
   /* ---------- formal report ---------- */
-  var RES = { ok: '<span class="tag-ok">正常 OK</span>', fu: '<span class="tag-fu">需跟进 Follow-up</span>', na: '不适用 N/A' };
-  function res(v) { return RES[v] || '-'; }
+  function res(v) {
+    if (v === 'ok') return '<span class="tag-ok">' + B('正常', 'OK') + '</span>';
+    if (v === 'fu') return '<span class="tag-fu">' + B('需跟进', 'Follow-up') + '</span>';
+    if (v === 'na') return B('不适用', 'N/A');
+    return '-';
+  }
   function tr(th, td) { return '<tr><th>' + th + '</th><td>' + (td === '' || td == null ? '-' : td) + '</td></tr>'; }
+  function noteOf(id) { return val(id + '-n') ? '\u00a0\u00a0' + esc(val(id + '-n')) : ''; }
 
   function buildReport() {
     var h = '';
-    h += '<div class="lhead"><img src="'+LOGO+'"><div><div class="co">Bentz Jaz Singapore Pte Ltd</div><div class="ct">48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586<br>Tel: +65 6841 2986 &nbsp;&nbsp; Fax: +65 6841 2026<br>Email: sales@bentzjaz.com &nbsp;&nbsp; Website: www.bentzjaz.com.sg</div></div></div>';
-      [val('l-addr'), val('l-tel') ? 'Tel: ' + val('l-tel') : '', val('l-mail') ? 'Email: ' + val('l-mail') : ''].filter(Boolean).map(esc).join(' · ') + '</div></div></div>';
-    h += '<h1 class="rt">服务报告 SERVICE REPORT</h1><div class="rno">报告编号 Report No.：' + esc(val('f-mid') && val('f-date') ? reportNo() : '-') + '</div>';
+    h += '<div class="lhead"><img src="' + LOGO + '"><div><div class="co">Bentz Jaz Singapore Pte Ltd</div><div class="ct">48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586<br>Tel: +65 6841 2986 &nbsp;&nbsp; Fax: +65 6841 2026<br>Email: sales@bentzjaz.com &nbsp;&nbsp; Website: www.bentzjaz.com.sg</div></div></div>';
+    h += '<h1 class="rt">' + B('服务报告', 'SERVICE REPORT') + '</h1><div class="rno">' + B('报告编号：', 'Report No.: ') + esc(val('f-mid') && val('f-date') ? reportNo() : '-') + '</div>';
 
-    h += '<h2 class="sh">客户与机器资料 Customer and Machine</h2><table>' +
-      tr('客户 Customer', esc(val('f-cust'))) + tr('服务地点 Site', esc(val('f-site'))) + tr('客户联系人 Contact', esc(val('f-pic'))) +
-      tr('机器编号 Machine ID', esc(val('f-mid'))) + tr('型号 Model', esc(val('f-model'))) +
-      tr('服务日期 Service date', esc(val('f-date'))) + tr('第几次服务 Visit number', esc(val('f-visit'))) + tr('到达 / 离开 Arrival / Departure', esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
-      tr('技术员 Technician', esc(val('f-tech'))) + '</table>';
+    h += '<h2 class="sh">' + B('客户与机器资料', 'Customer and Machine') + '</h2><table>' +
+      tr(B('客户', 'Customer'), esc(val('f-cust'))) + tr(B('服务地点', 'Site'), esc(val('f-site'))) + tr(B('客户联系人', 'Contact'), esc(val('f-pic'))) +
+      tr(B('机器编号', 'Machine ID'), esc(val('f-mid'))) + tr(B('型号', 'Model'), esc(val('f-model'))) +
+      tr(B('服务日期', 'Service date'), esc(val('f-date'))) + tr(B('第几次服务', 'Visit number'), esc(val('f-visit'))) +
+      tr(B('到达 / 离开', 'Arrival / Departure'), esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
+      tr(B('技术员', 'Technician'), esc(val('f-tech'))) + '</table>';
 
-    h += '<h2 class="sh">读数 Readings</h2><table>' +
-      tr('压力 Pressure', esc(val('r-press'))) + tr('累计运行时间 Run time (min)', esc(val('r-hours'))) + tr('保养计时 Maintenance timer', esc(val('r-mtimer'))) +
-      tr('报警历史 Alarm history', val('r-alarm') === 'none' ? '无报警 None' : val('r-alarm') === 'yes' ? '有报警 Alarms present（见照片 see photos）' : '-') + '</table>';
+    h += '<h2 class="sh">' + B('读数', 'Readings') + '</h2><table>' +
+      tr(B('压力', 'Pressure'), esc(val('r-press'))) + tr(B('累计运行时间', 'Run time (min)'), esc(val('r-hours'))) + tr(B('保养计时', 'Maintenance timer'), esc(val('r-mtimer'))) +
+      tr(B('报警历史', 'Alarm history'), val('r-alarm') === 'none' ? B('无报警', 'None') : val('r-alarm') === 'yes' ? B('有报警（见照片）', 'Alarms present (see photos)') : '-') + '</table>';
 
-    h += '<h2 class="sh">保养与检查 Maintenance and Inspection</h2><table>' +
-      [['水箱液位 Tank levels', 'i-tank'], ['机柜内部 Cabinet interior', 'i-cab'], ['App 在线 App online', 'i-app']].map(function (r) {
-        return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
-      }).join('') + tr('药剂添加 Chemical added', chk('m-chem') ? '已完成 Done ✓' : '-') + '</table>';
+    h += '<h2 class="sh">' + B('保养与检查', 'Maintenance and Inspection') + '</h2><table>' +
+      tr(B('水箱液位', 'Tank levels'), res(val('i-tank')) + noteOf('i-tank')) +
+      tr(B('机柜内部', 'Cabinet interior'), res(val('i-cab')) + noteOf('i-cab')) +
+      tr(B('App 在线', 'App online'), res(val('i-app')) + noteOf('i-app')) +
+      tr(B('药剂添加', 'Chemical added'), chk('m-chem') ? B('已完成 ✓', 'Done ✓') : '-') + '</table>';
 
-    h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次更换 Next replacement</th></tr>' +
-      (PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; }).length ? '' : '<tr><td colspan="4">本次没有周期零件到期 No scheduled part due this visit</td></tr>') +
-      PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; }).map(function (p) {
-        var i = partInfo(p);
-        return '<tr><td>' + p.zh + ' ' + p.en + '</td><td>' + p.label + '</td><td>' + (i.rep ? '已更换 Replaced' : i.isDue ? '<span class="tag-fu">到期未更换 Due, not replaced</span>' : '无需更换 Not due') + '</td><td>' + (i.v ? '第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : '') : '-') + '</td></tr>';
+    var dueParts = PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; });
+    h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">' + B('周期零件', 'Scheduled part') + '</th><th style="width:22%">' + B('周期', 'Interval') + '</th><th style="width:26%">' + B('本次', 'This visit') + '</th><th>' + B('下次更换', 'Next replacement') + '</th></tr>' +
+      (dueParts.length ? '' : '<tr><td colspan="4">' + B('本次没有周期零件到期', 'No scheduled part due this visit') + '</td></tr>') +
+      dueParts.map(function (p) {
+        var i = partInfo(p), iv = p.months === 12 ? B('每 1 年', 'every 1 year') : B('每 ' + (p.months === 6 ? '半年' : p.months + ' 个月'), 'every ' + p.months + ' months');
+        return '<tr><td>' + B(p.zh, p.en) + '</td><td>' + iv + '</td><td>' + (i.rep ? B('已更换', 'Replaced') : '<span class="tag-fu">' + B('到期未更换', 'Due, not replaced') + '</span>') + '</td><td>' + (i.v ? nextTxt(i) : '-') + '</td></tr>';
       }).join('') + '</table>';
 
-    h += '<table style="margin-top:6px">' + tr('个别喷嘴处理 Individual nozzle work', esc(val('m-noznote'))) + tr('其他更换零件 Other parts replaced', esc(val('m-other'))) + '</table>';
+    h += '<table style="margin-top:6px">' + tr(B('个别喷嘴处理', 'Individual nozzle work'), esc(val('m-noznote'))) + tr(B('其他更换零件', 'Other parts replaced'), esc(val('m-other'))) + '</table>';
 
-    h += '<h2 class="sh">试喷与检查 Test Spray and Checks</h2><table>' +
-      tr('已通知客户 Customer informed', chk('s-notified') ? '是 Yes' : '-') +
-      [['管路 Pipeline', 'i-pipe'], ['喷嘴 Nozzles', 'i-noz']].map(function (r) {
-        return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
-      }).join('') +
-      tr('喷雾 Mist', val('s-even') === 'ok' ? '<span class="tag-ok">均匀 Even</span>' : val('s-even') === 'fu' ? '<span class="tag-fu">需跟进 Follow-up</span>' : '-') +
-      tr('漏水 Leaks', val('s-leak') === 'ok' ? '<span class="tag-ok">无漏水 None</span>' : val('s-leak') === 'fu' ? '<span class="tag-fu">有漏水 Leak found</span>' : '-') + '</table>';
+    h += '<h2 class="sh">' + B('试喷与检查', 'Test Spray and Checks') + '</h2><table>' +
+      tr(B('已通知客户', 'Customer informed'), chk('s-notified') ? B('是', 'Yes') : '-') +
+      tr(B('管路', 'Pipeline'), res(val('i-pipe')) + noteOf('i-pipe')) + tr(B('喷嘴', 'Nozzles'), res(val('i-noz')) + noteOf('i-noz')) +
+      tr(B('喷雾', 'Mist'), val('s-even') === 'ok' ? '<span class="tag-ok">' + B('均匀', 'Even') + '</span>' : val('s-even') === 'fu' ? '<span class="tag-fu">' + B('需跟进', 'Follow-up') + '</span>' : '-') +
+      tr(B('漏水', 'Leaks'), val('s-leak') === 'ok' ? '<span class="tag-ok">' + B('无漏水', 'None') + '</span>' : val('s-leak') === 'fu' ? '<span class="tag-fu">' + B('有漏水', 'Leak found') + '</span>' : '-') + '</table>';
 
-    h += '<h2 class="sh">问题和建议 Issues and Recommendations</h2><table>' + tr('', esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
+    h += '<h2 class="sh">' + B('问题和建议', 'Issues and Recommendations') + '</h2><table>' + tr('', esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
 
-    var ph = []; Object.keys(slots).forEach(function (id) { if (!slots[id].internal) slots[id].photos.forEach(function (u, i) { ph.push({ u: u, c: id + (slots[id].photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + slots[id].title }); }); });
-    if (ph.length) {
-      h += '<h2 class="sh">照片 Photos</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
-    }
+    var ph = []; Object.keys(slots).forEach(function (id) { if (!slots[id].internal) slots[id].photos.forEach(function (u, i) { ph.push({ u: u, c: id + (slots[id].photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + pick(slots[id].title) }); }); });
+    if (ph.length) h += '<h2 class="sh">' + B('照片', 'Photos') + '</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
 
-    h += '<h2 class="sh avoid">确认 Acknowledgement</h2><table class="avoid">' +
-      tr('技术员 Technician', esc(val('f-tech'))) +
-      '<tr><th>客户签名 Customer signature</th><td class="sig">' + (sigData() ? '<img src="' + sigData() + '">' : '-') + '</td></tr>' +
-      tr('客户姓名 Customer name', esc(val('w-custname'))) + tr('日期 Date', esc(val('w-custdate'))) + '</table>';
+    h += '<h2 class="sh avoid">' + B('确认', 'Acknowledgement') + '</h2><table class="avoid">' +
+      tr(B('技术员', 'Technician'), esc(val('f-tech'))) +
+      '<tr><th>' + B('客户签名', 'Customer signature') + '</th><td class="sig">' + (sigData() ? '<img src="' + sigData() + '">' : '-') + '</td></tr>' +
+      tr(B('客户姓名', 'Customer name'), esc(val('w-custname'))) + tr(B('日期', 'Date'), esc(val('w-custdate'))) + '</table>';
 
     h += '<div class="foot">Bentz Jaz Singapore Pte Ltd · 48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586 · +65 6841 2986 · sales@bentzjaz.com</div>';
     return h;
@@ -543,10 +567,10 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   /* ---------- save folder / pdf ---------- */
   var hasFS = typeof window.showDirectoryPicker === 'function';
   window.chooseFolder = function () {
-    if (!hasFS) { status('这个浏览器不支持选择文件夹。请用电脑上的 Chrome 或 Edge。\nThis browser cannot pick a folder. Use Chrome or Edge on a computer.', 'err'); return; }
+    if (!hasFS) { status(B('这个浏览器不支持选择文件夹。请用电脑上的 Chrome 或 Edge。', 'This browser cannot pick a folder. Use Chrome or Edge on a computer.', true), 'err'); return; }
     window.showDirectoryPicker({ mode: 'readwrite' }).then(function (h) {
-      return idbSet('dir-sr', h).then(function () { status('已选择文件夹 Folder selected: ' + h.name + '（请确认这是公司 OneDrive 里的指定文件夹 · make sure it is the company OneDrive folder）', 'ok'); });
-    }).catch(function (e) { if (e && e.name !== 'AbortError') status('选择失败 Failed: ' + e.message, 'err'); });
+      return idbSet('dir-sr', h).then(function () { status(B('已选择文件夹：', 'Folder selected: ') + h.name + B('（请确认这是公司 OneDrive 里的指定文件夹）', ' (make sure it is the company OneDrive folder)'), 'ok'); });
+    }).catch(function (e) { if (e && e.name !== 'AbortError') status(B('选择失败：', 'Failed: ') + e.message, 'err'); });
   };
   function getDir() {
     return idbGet('dir-sr').then(function (h) {
@@ -573,46 +597,46 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   function offerShare(blob, name) {
     var box = $('#shareBox'); box.innerHTML = '';
     var file = new File([blob], name, { type: 'application/pdf' });
-    status('PDF 已生成：' + name + '\n这个浏览器不能直接存到指定文件夹。请点下面的按钮，选择 OneDrive 并选好文件夹。\nPDF ready. This browser cannot save into a chosen folder. Tap a button below, then pick OneDrive and the folder.', 'ok');
+    status(B('PDF 已生成：', 'PDF ready: ') + name + '\n' + B('这个浏览器不能直接存到指定文件夹。请点下面的按钮，选择 OneDrive 并选好文件夹。', 'This browser cannot save into a chosen folder. Tap a button below, then pick OneDrive and the folder.'), 'ok');
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      var b = document.createElement('button'); b.className = 'primary'; b.textContent = '3. 分享 / 存到 OneDrive · Share to OneDrive';
-      b.onclick = function () { navigator.share({ files: [file], title: name }).catch(function (e) { if (e && e.name !== 'AbortError') status('分享失败 Share failed: ' + e.message, 'err'); }); };
+      var b = document.createElement('button'); b.className = 'primary'; b.textContent = B('3. 分享 / 存到 OneDrive', '3. Share to OneDrive');
+      b.onclick = function () { navigator.share({ files: [file], title: name }).catch(function (e) { if (e && e.name !== 'AbortError') status(B('分享失败：', 'Share failed: ') + e.message, 'err'); }); };
       box.appendChild(b);
     }
-    var d = document.createElement('button'); d.textContent = '下载 PDF · Download PDF'; d.onclick = function () { download(blob, name); }; box.appendChild(d);
+    var d = document.createElement('button'); d.textContent = B('下载 PDF', 'Download PDF'); d.onclick = function () { download(blob, name); }; box.appendChild(d);
   }
   window.savePdf = function () {
-    if (!val('f-mid').trim() || !val('f-date')) { status('请先填写机器编号和服务日期。 Enter the Machine ID and service date first.', 'err'); return; }
+    if (!val('f-mid').trim() || !val('f-date')) { status(B('请先填写机器编号和服务日期。', 'Enter the Machine ID and service date first.'), 'err'); return; }
     var warn = [];
-    if (!parseInt(val('f-visit'), 10)) warn.push('第几次服务 Visit number');
-    PARTS.forEach(function (p) { var i = partInfo(p); if (i.isDue && !i.rep) warn.push('本次到期的' + p.zh + '还没有打勾“已更换” · ' + p.en + ' is due but not ticked as replaced'); });
-    PARTS.forEach(function (p, k) { var i = partInfo(p), id = ['IMG-07', 'IMG-08', 'IMG-09'][k]; if (i.rep && !slots[id].photos.length) warn.push(p.zh + '更换的证明照片 ' + id); });
-    if (chk('m-chem') && !slots['IMG-06'].photos.length) warn.push('药剂添加照片 IMG-06');
-    if (!sigData()) warn.push('客户签名 Customer signature');
-    if (!val('w-custname').trim()) warn.push('客户姓名 Customer name');
-    if (!val('f-cust').trim()) warn.push('客户名称 Customer');
+    if (!parseInt(val('f-visit'), 10)) warn.push(B('第几次服务', 'Visit number'));
+    PARTS.forEach(function (p, k) { var i = partInfo(p), id = ['IMG-07', 'IMG-08', 'IMG-09'][k]; if (i.isDue && !i.rep) warn.push(B('本次到期的' + p.zh + '还没有打勾“已更换”', p.en + ' is due but not ticked as replaced')); if (i.rep && !slots[id].photos.length) warn.push(B(p.zh + '更换的证明照片 ', 'Proof photo for ' + p.en + ' ') + id); });
+    if (chk('m-chem') && !slots['IMG-06'].photos.length) warn.push(B('药剂添加照片 IMG-06', 'Chemical photo IMG-06'));
+    if (!sigData()) warn.push(B('客户签名', 'Customer signature'));
+    if (!val('w-custname').trim()) warn.push(B('客户姓名', 'Customer name'));
+    if (!val('f-cust').trim()) warn.push(B('客户名称', 'Customer'));
     var missing = Object.keys(slots).filter(function (id) { return !slots[id].photos.length && !slots[id].internal && !slots[id].optional; });
-    if (missing.length) warn.push('照片 Photos: ' + missing.join(', '));
-    if (warn.length && !confirm('以下内容还没有填写：\n' + warn.join('\n') + '\n\n仍然保存 PDF？\nThe following are missing:\n' + warn.join('\n') + '\n\nSave the PDF anyway?')) return;
+    if (missing.length) warn.push(B('照片：', 'Photos: ') + missing.join(', '));
+    if (warn.length && !confirm(B('以下内容还没有填写：', 'The following are missing:') + '\n' + warn.join('\n') + '\n\n' + B('仍然保存 PDF？', 'Save the PDF anyway?'))) return;
 
     var name = fileName(), btn = $('#b-save');
-    btn.disabled = true; $('#shareBox').innerHTML = ''; status('正在生成 PDF… Generating PDF…');
+    btn.disabled = true; $('#shareBox').innerHTML = ''; status(B('正在生成 PDF…', 'Generating PDF…'));
     makePdf().then(function (blob) {
       if (!hasFS) { offerShare(blob, name); return; }
       return getDir().then(function (dir) {
-        if (!dir) { download(blob, name); status('还没有选择保存文件夹，所以已下载到下载文件夹：' + name + '。请先点“1. 选择保存文件夹”。\nNo folder chosen yet, so the file went to Downloads. Click “1. Choose folder” first.', 'err'); return; }
+        if (!dir) { download(blob, name); status(B('还没有选择保存文件夹，所以已下载到下载文件夹：', 'No folder chosen yet, so the file went to Downloads: ') + name + '\n' + B('请先点“1. 选择保存文件夹”。', 'Click “1. Choose folder” first.'), 'err'); return; }
         return dir.getFileHandle(name).then(function () { return true; }, function () { return false; }).then(function (exists) {
-          if (exists && !confirm(name + ' 已存在，要覆盖吗？\n' + name + ' already exists. Overwrite?')) { status('已取消 Cancelled'); return; }
+          if (exists && !confirm(B(name + ' 已存在，要覆盖吗？', name + ' already exists. Overwrite?'))) { status(B('已取消', 'Cancelled')); return; }
           return dir.getFileHandle(name, { create: true }).then(function (fh) { return fh.createWritable(); }).then(function (w) { return w.write(blob).then(function () { return w.close(); }); })
-            .then(function () { status('已保存 Saved: ' + dir.name + ' / ' + name, 'ok'); });
+            .then(function () { status(B('已保存：', 'Saved: ') + dir.name + ' / ' + name, 'ok'); });
         });
       });
-    }).catch(function (e) { status('保存失败 Failed: ' + (e && e.message || e), 'err'); }).then(function () { btn.disabled = false; });
+    }).catch(function (e) { status(B('保存失败：', 'Failed: ') + (e && e.message || e), 'err'); }).then(function () { btn.disabled = false; });
   };
 
-  if (hasFS) idbGet('dir-sr').then(function (h) { if (h) status('当前保存文件夹 Save folder: ' + h.name); }).catch(function () {});
-  else status('提示：这个浏览器不能直接选文件夹，PDF 会通过“分享”或下载保存。建议电脑用 Chrome 或 Edge。\nTip: this browser cannot pick a folder; the PDF is saved by Share or Download. Use Chrome or Edge on a computer.');
+  if (hasFS) idbGet('dir-sr').then(function (h) { if (h) status(B('当前保存文件夹：', 'Save folder: ') + h.name); }).catch(function () {});
+  else status(B('提示：这个浏览器不能直接选文件夹，PDF 会通过“分享”或下载保存。建议电脑用 Chrome 或 Edge。', 'Tip: this browser cannot pick a folder; the PDF is saved by Share or Download. Use Chrome or Edge on a computer.', true));
   window.addEventListener('resize', function () { if (!drawing) sizeCanvas(true); });
+  applyLang();
   updateDue();
 })();
 </script>
