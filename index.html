@@ -38,9 +38,10 @@
 
   /* photo slot */
   .slot { margin-top:10px; }
-  .slot .tabs { display:flex; gap:6px; margin-bottom:6px; align-items:center; flex-wrap:wrap; }
-  .slot .tabs button { padding:4px 10px; font-size:13px; }
-  .slot .tabs label.btn { display:inline-block; padding:4px 10px; font-size:13px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+  .slot .tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
+  .slot .tabs > * { width:100%; text-align:center; }
+  .slot .tabs button { padding:8px 2px; font-size:13px; white-space:nowrap; }
+  .slot .tabs label.btn { display:block; padding:8px 2px; font-size:13px; white-space:nowrap; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
   .slot .tabs .tag { font-size:13px; font-weight:600; color:var(--ink); margin-right:4px; }
   .slot .tabs .sp { flex:1; }
   .frame { aspect-ratio:16/9; border:2px dashed #9aa6bb; border-radius:8px; background:repeating-linear-gradient(45deg,#f7f9fc,#f7f9fc 10px,#eef2f8 10px,#eef2f8 20px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--quiet); font-size:14px; padding:8px; overflow:hidden; }
@@ -393,7 +394,7 @@ var SAMPLES = {};
     else frame = '<label class="frame click"><b>' + st.id + '</b>' + esc(st.title) + '<br>点击添加你的照片 · Click to add your photo<input type="file" accept="image/*" hidden></label>';
     var badge = '<div class="badge">' + st.id + ' · ' + (st.mode === 'sample' ? '样图 Sample' : '现场照片 Site photo') + '</div>';
     st.el.innerHTML =
-      '<div class="tabs noprint"><span class="tag">' + st.id + '</span>' +
+      '<div class="tabs noprint">' +
       '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">样图 Sample</button>' +
       '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">我的照片 My photo' + (st.mine ? ' ✓' : '') + '</button>' +
       (st.mode === 'mine' && st.mine ? '<label class="btn">更换 Change<input type="file" accept="image/*" hidden></label><button type="button" data-a="remove">移除 Remove</button>' : '') +
