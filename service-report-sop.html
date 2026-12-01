@@ -225,17 +225,18 @@
     <div class="row"><div class="t"></div><select data-f="i-app"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-app-n" placeholder="备注 Note"></div>
   </div></div>
 <div class="step"><div class="no">5</div><div class="body">
-    <span class="zh">更换周期零件。系统按“第几次服务”算出本次要换什么，按下面的提示执行，换完打勾。</span>
-    <span class="en">Replace scheduled parts. The page works out what is due from the visit number. Follow the prompts, tick when done.</span>
+    <span class="zh">更换周期零件。系统按“第几次服务”算出本次要换什么，按下面的提示执行，换完打勾，并拍照作为证明。</span>
+    <span class="en">Replace scheduled parts. The page works out what is due from the visit number. Follow the prompts, tick when done and take a photo as proof.</span>
     <div class="dueSum big"></div>
-    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-filter"></div></div>
-    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-nozzle"></div></div>
-    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-oil"></div></div>
+    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-07" data-optional="1" data-title="滤芯更换 · Filter replaced" style="display:none"></div><div class="due" id="due-filter"></div></div>
+    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-08" data-optional="1" data-title="喷嘴更换 · Nozzles replaced" style="display:none"></div><div class="due" id="due-nozzle"></div></div>
+    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="slot" data-img="IMG-09" data-optional="1" data-title="泵油更换 · Pump oil replaced" style="display:none"></div><div class="due" id="due-oil"></div></div>
   </div></div>
 <div class="step"><div class="no">6</div><div class="body">
-    <span class="zh">补充药剂，记录本次填充次数。</span>
-    <span class="en">Top up the chemical and record the number of refills this visit.</span>
-    <div class="grid"><label class="f">填充次数 Number of refills<input type="number" min="0" data-f="m-refill"></label></div>
+    <span class="zh">补充药剂，完成后打勾并拍照。</span>
+    <span class="en">Top up the chemical. Tick when done and take a photo.</span>
+    <label class="tick"><input type="checkbox" data-c="m-chem"><span><span class="zh">添加完成 Done</span></span></label>
+    <div class="slot" data-img="IMG-06" data-optional="1" data-title="药剂添加 · Chemical added" id="slot-chem" style="display:none"></div>
   </div></div>
 <div class="step"><div class="no">7</div><div class="body">
     <span class="zh">两次整套更换之间，个别喷嘴有问题的，单独清洗或更换，记录在这里。其他更换的零件也记在这里。</span>
@@ -366,9 +367,11 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       else if (i.nextV - v === 1) { cls = 'soon'; msg = '下个月（第 ' + i.nextV + ' 次）要换，请备好备件 · Due next visit, bring a spare'; }
       else { cls = 'ok'; msg = '本次不用换 · Not due（下次第 ' + i.nextV + ' 次服务）'; }
       bd.className = 'badge ' + cls; bd.textContent = msg;
+      var sl = bd.parentNode.querySelector('.slot'); if (sl) sl.style.display = i.rep ? '' : 'none';
       bd.parentNode.style.display = (v && (i.isDue || i.rep)) ? '' : 'none';
     });
     var t = !v ? '请先填写“第几次服务” · Enter the visit number first' : due.length ? '本次（第 ' + v + ' 次服务）需要更换 Replace this visit：' + due.join('、') : '本次（第 ' + v + ' 次服务）没有周期零件要换 · No scheduled part due';
+    $('#slot-chem').style.display = chk('m-chem') ? '' : 'none';
     $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
     var mid = val('f-mid'), d = val('f-date');
     $('#rnoHint').textContent = (mid && d) ? '报告编号 Report No.：' + reportNo() + '　文件名 File：' + fileName() : '';
@@ -502,7 +505,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     h += '<h2 class="sh">保养与检查 Maintenance and Inspection</h2><table>' +
       [['水箱液位 Tank levels', 'i-tank'], ['机柜内部 Cabinet interior', 'i-cab'], ['App 在线 App online', 'i-app']].map(function (r) {
         return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
-      }).join('') + tr('药剂填充次数 Chemical refills', esc(val('m-refill'))) + '</table>';
+      }).join('') + tr('药剂添加 Chemical added', chk('m-chem') ? '已完成 Done ✓' : '-') + '</table>';
 
     h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次更换 Next replacement</th></tr>' +
       (PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; }).length ? '' : '<tr><td colspan="4">本次没有周期零件到期 No scheduled part due this visit</td></tr>') +
@@ -583,6 +586,8 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     var warn = [];
     if (!parseInt(val('f-visit'), 10)) warn.push('第几次服务 Visit number');
     PARTS.forEach(function (p) { var i = partInfo(p); if (i.isDue && !i.rep) warn.push('本次到期的' + p.zh + '还没有打勾“已更换” · ' + p.en + ' is due but not ticked as replaced'); });
+    PARTS.forEach(function (p, k) { var i = partInfo(p), id = ['IMG-07', 'IMG-08', 'IMG-09'][k]; if (i.rep && !slots[id].photos.length) warn.push(p.zh + '更换的证明照片 ' + id); });
+    if (chk('m-chem') && !slots['IMG-06'].photos.length) warn.push('药剂添加照片 IMG-06');
     if (!sigData()) warn.push('客户签名 Customer signature');
     if (!val('w-custname').trim()) warn.push('客户姓名 Customer name');
     if (!val('f-cust').trim()) warn.push('客户名称 Customer');
