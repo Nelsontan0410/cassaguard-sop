@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>收货、组装、测试 SOP · Receiving, Assembly & Testing SOP</title>
+<title>Receiving, Assembly &amp; Testing SOP</title>
 <style>
   :root { --ink:#1d2433; --quiet:#5b6577; --line:#d9dee7; --accent:#0b5cad; --bg:#f4f6fa; --warn:#fff6e0; --warnline:#e0a800; --ok:#1b7f3b; --bad:#b3261e; }
   * { box-sizing: border-box; }
@@ -33,6 +33,9 @@
   body.only-zh .en { display:none; }
   body.only-en .zh { display:none; }
   body.only-en .en { color:var(--ink); font-size:inherit; margin-top:0; }
+  .bi .zh, .bi .en { display:inline !important; margin:0 !important; font-size:inherit !important; color:inherit !important; }
+  body.only-zh .bi .en { display:none !important; }
+  body.only-en .bi .zh { display:none !important; }
   .note { margin-top:10px; background:var(--warn); border-left:4px solid var(--warnline); padding:8px 12px; border-radius:6px; font-size:14px; }
   .done { margin-top:14px; padding:12px 14px; background:#eef5ff; border-radius:8px; font-size:15px; }
 
@@ -98,28 +101,28 @@
 <div class="wrap" id="doc">
 
 <header>
-  <a class="noprint" href="index.html" style="font-size:14px;color:var(--accent);text-decoration:none">← 返回首页 Home</a>
-  <h1 style="margin-top:8px">收货、组装、测试 SOP</h1>
-  <p>Receiving, Assembly &amp; Testing SOP · CassaGuard Mist Wizard / Mist Wizard Pro</p>
+  <a class="noprint" href="index.html" style="font-size:14px;color:var(--accent);text-decoration:none"><span class="bi"><span class="zh">← 返回首页</span> <span class="en">← Home</span></span></a>
+  <h1 style="margin-top:8px"><span class="bi"><span class="zh">收货、组装、测试 SOP</span> <span class="en">Receiving, Assembly &amp; Testing SOP</span></span></h1>
+  <p>CassaGuard Mist Wizard / Mist Wizard Pro</p>
   <div class="machine-print" id="mp"></div>
 
   <div class="machine noprint">
-    <label for="f-mid">机器编号 Machine ID（PDF 文件名用这个 · used as the PDF file name）</label>
-    <input id="f-mid" placeholder="例如 QW-WS-11857" oninput="sync()">
-    <div style="font-size:12px;color:var(--quiet);margin-top:6px">机器编号和照片会自动保存在这个浏览器里，刷新不会丢。点页面最下面的“新机器·清空”才会清掉。<br>Machine ID and photos are auto-saved in this browser and survive a refresh. Only “New machine / Reset” at the bottom clears them.</div>
+    <label for="f-mid"><span class="bi"><span class="zh">机器编号（PDF 文件名用这个）</span> <span class="en">Machine ID (used as the PDF file name)</span></span></label>
+    <input id="f-mid" data-ph="例如 QW-WS-11857|e.g. QW-WS-11857" oninput="sync()">
+    <div style="font-size:12px;color:var(--quiet);margin-top:6px"><span class="zh">机器编号和照片会自动保存在这个浏览器里，刷新不会丢。点页面最下面的“新机器·清空”才会清掉。</span> <span class="en">Machine ID and photos are auto-saved in this browser and survive a refresh. Only “New machine / Reset” at the bottom clears them.</span></div>
   </div>
 
   <div class="bar noprint">
-    <button id="b-both" class="on" onclick="setLang('both')">中文 + English</button>
+    <button id="b-both" class="on" onclick="setLang('both')"><span class="bi"><span class="zh">中文 +</span> <span class="en">English</span></span></button>
     <button id="b-zh" onclick="setLang('zh')">中文</button>
     <button id="b-en" onclick="setLang('en')">English</button>
-    <button onclick="printSop()">打印 Print</button>
+    <button onclick="printSop()"><span class="bi"><span class="zh">打印</span> <span class="en">Print</span></span></button>
   </div>
 </header>
 
 <!-- 一、收货 -->
 <section class="stage">
-  <h2>一、收货 Receiving</h2>
+  <h2><span class="bi"><span class="zh">一、收货</span> <span class="en">Receiving</span></span></h2>
 
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">对照送货单，点数量、核对型号。</span>
@@ -155,7 +158,7 @@
 
 <!-- 二、组装 -->
 <section class="stage">
-  <h2>二、组装 Assembly</h2>
+  <h2><span class="bi"><span class="zh">二、组装</span> <span class="en">Assembly</span></span></h2>
 
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">把机柜放在仓库指定的机位，用于组装和测试。</span>
@@ -194,7 +197,7 @@
 
 <!-- 三、测试 -->
 <section class="stage">
-  <h2>三、测试 Testing</h2>
+  <h2><span class="bi"><span class="zh">三、测试</span> <span class="en">Testing</span></span></h2>
 
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">通电前确认：进水源和出水管已接入仓库预设的管道；清水箱水位在传感器以上；药剂箱内加入清水，用于测试 medicine 和 Drug valve。</span>
@@ -262,7 +265,7 @@
 
 <!-- 四、审核 -->
 <section class="stage">
-  <h2>四、审核 Review</h2>
+  <h2><span class="bi"><span class="zh">四、审核</span> <span class="en">Review</span></span></h2>
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">全部完成后，由第二人在系统中检查并确认签名。</span>
     <span class="en">When all steps are done, a second person checks in the system and signs to confirm.</span>
@@ -275,52 +278,52 @@
 
 <!-- 出生证明 -->
 <section id="cert">
-  <h2 class="noprint">出生证明打印 Birth Certificate Print</h2>
+  <h2 class="noprint"><span class="bi"><span class="zh">出生证明打印</span> <span class="en">Birth Certificate Print</span></span></h2>
   <div class="form noprint">
-    <p style="font-size:14px;color:var(--quiet);margin:10px 0 0">机器编号在页面最上方填写。内容只在本页，请以系统记录为准。<br>Machine ID is entered at the top of the page. Content stays on this page; the system record is the master.</p>
+    <p style="font-size:14px;color:var(--quiet);margin:10px 0 0"><span class="zh">机器编号在页面最上方填写。内容只在本页，请以系统记录为准。</span> <span class="en">Machine ID is entered at the top of the page. Content stays on this page; the system record is the master.</span></p>
     <div class="grid">
-      <label>证明编号 Certificate No.<input id="f-cert" oninput="sync()"></label>
-      <label>日期 Date<input id="f-date" type="date" oninput="sync()"></label>
-      <label>型号 Model
+      <label><span class="bi"><span class="zh">证明编号</span> <span class="en">Certificate No.</span></span><input id="f-cert" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">日期</span> <span class="en">Date</span></span><input id="f-date" type="date" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">型号</span> <span class="en">Model</span></span>
         <select id="f-model" onchange="sync()">
           <option value="">--</option>
           <option>MW-4-750 (Mist Wizard, 750 W)</option>
           <option>MW-4-1500 (Mist Wizard Pro, 1,500 W)</option>
         </select></label>
-      <label>铭牌编号 Tag plate Number<input id="f-num" oninput="sync()"></label>
-      <label>SIM 卡号 SIM No.<input id="f-sim" oninput="sync()"></label>
-      <label>操作人 Done by<input id="f-by" oninput="sync()"></label>
-      <label>复核人 Checked by<input id="f-chk" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">铭牌编号</span> <span class="en">Tag plate Number</span></span><input id="f-num" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">SIM 卡号</span> <span class="en">SIM No.</span></span><input id="f-sim" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">操作人</span> <span class="en">Done by</span></span><input id="f-by" oninput="sync()"></label>
+      <label><span class="bi"><span class="zh">复核人</span> <span class="en">Checked by</span></span><input id="f-chk" oninput="sync()"></label>
     </div>
-    <div class="bar"><button class="primary" onclick="printCert()">只打印出生证明 · Print certificate only</button></div>
+    <div class="bar"><button class="primary" onclick="printCert()"><span class="bi"><span class="zh">只打印出生证明</span> <span class="en">Print certificate only</span></span></button></div>
   </div>
 
   <div class="sheet">
-    <h1>CASSAGUARD MIST WIZARD · 机器出生证明</h1>
-    <p class="sub">Machine Birth Certificate</p>
+    <h1>CASSAGUARD MIST WIZARD</h1>
+    <p class="sub"><span class="bi"><span class="zh">机器出生证明</span> <span class="en">Machine Birth Certificate</span></span></p>
     <table>
-      <tr><th>证明编号 Certificate No.</th><td id="p-cert"></td></tr>
-      <tr><th>日期 Date</th><td id="p-date"></td></tr>
-      <tr><th>机器编号 Machine ID</th><td id="p-mid"></td></tr>
-      <tr><th>型号 Model</th><td id="p-model"></td></tr>
-      <tr><th>铭牌编号 Tag plate Number</th><td id="p-num"></td></tr>
-      <tr><th>SIM 卡号 SIM No.</th><td id="p-sim"></td></tr>
+      <tr><th><span class="bi"><span class="zh">证明编号</span> <span class="en">Certificate No.</span></span></th><td id="p-cert"></td></tr>
+      <tr><th><span class="bi"><span class="zh">日期</span> <span class="en">Date</span></span></th><td id="p-date"></td></tr>
+      <tr><th><span class="bi"><span class="zh">机器编号</span> <span class="en">Machine ID</span></span></th><td id="p-mid"></td></tr>
+      <tr><th><span class="bi"><span class="zh">型号</span> <span class="en">Model</span></span></th><td id="p-model"></td></tr>
+      <tr><th><span class="bi"><span class="zh">铭牌编号</span> <span class="en">Tag plate Number</span></span></th><td id="p-num"></td></tr>
+      <tr><th><span class="bi"><span class="zh">SIM 卡号</span> <span class="en">SIM No.</span></span></th><td id="p-sim"></td></tr>
     </table>
     <table class="sign">
-      <tr><th>操作人 Done by</th><td id="p-by"></td><th>签名 Signature</th><td></td></tr>
-      <tr><th>复核人 Checked by</th><td id="p-chk"></td><th>签名 Signature</th><td></td></tr>
+      <tr><th><span class="bi"><span class="zh">操作人</span> <span class="en">Done by</span></span></th><td id="p-by"></td><th><span class="bi"><span class="zh">签名</span> <span class="en">Signature</span></span></th><td></td></tr>
+      <tr><th><span class="bi"><span class="zh">复核人</span> <span class="en">Checked by</span></span></th><td id="p-chk"></td><th><span class="bi"><span class="zh">签名</span> <span class="en">Signature</span></span></th><td></td></tr>
     </table>
   </div>
 </section>
 
 <!-- 保存 -->
 <section class="stage noprint" id="savebox">
-  <h2>保存 Save</h2>
-  <p style="font-size:14px;color:var(--quiet);margin:10px 0 0">先在页面最上方填好机器编号。 Enter the Machine ID at the top first.</p>
+  <h2><span class="bi"><span class="zh">保存</span> <span class="en">Save</span></span></h2>
+  <p style="font-size:14px;color:var(--quiet);margin:10px 0 0"><span class="bi"><span class="zh">先在页面最上方填好机器编号。</span> <span class="en">Enter the Machine ID at the top first.</span></span></p>
   <div class="bar noprint">
-    <button id="b-folder" onclick="chooseFolder()">1. 选择保存文件夹 Choose folder</button>
-    <button id="b-save" class="primary" onclick="savePdf()">2. 保存为 PDF Save as PDF</button>
-    <button onclick="resetAll()">新机器 · 清空 New machine / Reset</button>
+    <button id="b-folder" onclick="chooseFolder()"><span class="bi"><span class="zh">1. 选择保存文件夹</span> <span class="en">1. Choose folder</span></span></button>
+    <button id="b-save" class="primary" onclick="savePdf()"><span class="bi"><span class="zh">2. 保存为 PDF</span> <span class="en">2. Save as PDF</span></span></button>
+    <button onclick="resetAll()"><span class="bi"><span class="zh">新机器 · 清空</span> <span class="en">New machine / Reset</span></span></button>
   </div>
   <div id="status" class="noprint"></div>
   <div id="shareBox" class="bar noprint"></div>
@@ -344,11 +347,25 @@ var SAMPLES = {};
   var slots = {};
 
   /* ---------- language ---------- */
+  var LANG = 'both';
+  function B(zh, en, nl) { return LANG === 'zh' ? zh : LANG === 'en' ? en : zh + (nl ? '\n' : ' ') + en; }
+  function pick(t) { var a = String(t).split(' · '); return a.length < 2 ? t : (LANG === 'zh' ? a[0] : LANG === 'en' ? a[1] : t); }
+  function applyLang() {
+    document.querySelectorAll('[data-ph]').forEach(function (e) { var a = e.getAttribute('data-ph').split('|'); e.placeholder = B(a[0], a[1]); });
+    document.getElementById('b-both').textContent = LANG === 'en' ? 'Chinese + English' : '中文 + English';
+    document.getElementById('b-zh').textContent = LANG === 'en' ? 'Chinese' : '中文';
+    document.getElementById('b-en').textContent = 'English';
+    document.title = B('收货、组装、测试 SOP', 'Receiving, Assembly & Testing SOP');
+  }
   window.setLang = function (m) {
+    LANG = m;
     document.body.classList.remove('only-zh', 'only-en');
     if (m === 'zh') document.body.classList.add('only-zh');
     if (m === 'en') document.body.classList.add('only-en');
     ['both', 'zh', 'en'].forEach(function (k) { document.getElementById('b-' + k).classList.toggle('on', k === m); });
+    applyLang();
+    Object.keys(slots).forEach(function (id) { render(slots[id]); });
+    sync();
   };
 
   /* ---------- fields ---------- */
@@ -356,7 +373,7 @@ var SAMPLES = {};
   window.sync = function () {
     for (var k in FIELDS) document.getElementById('p-' + k).textContent = document.getElementById(FIELDS[k]).value;
     var mid = document.getElementById('f-mid').value;
-    document.getElementById('mp').innerHTML = mid ? '机器编号 Machine ID：<b>' + esc(mid) + '</b>' : '';
+    document.getElementById('mp').innerHTML = mid ? B('机器编号：', 'Machine ID: ') + '<b>' + esc(mid) + '</b>' : '';
     if (window.scheduleSave) window.scheduleSave();
   };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -393,14 +410,14 @@ var SAMPLES = {};
     var showing = st.mode === 'sample' ? SAMPLES[st.id] : st.mine;
     var frame;
     if (showing) frame = '<div class="frame has"><img alt="' + st.id + '" src="' + showing + '"></div>';
-    else if (st.mode === 'sample') frame = '<div class="frame"><b>' + st.id + '</b>' + esc(st.title) + '<br>样图待添加 · Sample not added yet<br>横向 landscape 16:9</div>';
-    else frame = '<label class="frame click"><b>' + st.id + '</b>' + esc(st.title) + '<br>点击添加你的照片 · Click to add your photo<input type="file" accept="image/*" hidden></label>';
-    var badge = '<div class="badge">' + st.id + ' · ' + (st.mode === 'sample' ? '样图 Sample' : '现场照片 Site photo') + '</div>';
+    else if (st.mode === 'sample') frame = '<div class="frame"><b>' + st.id + '</b>' + esc(pick(st.title)) + '<br>' + B('样图待添加', 'Sample not added yet') + '<br>' + B('横向 16:9', 'landscape 16:9') + '</div>';
+    else frame = '<label class="frame click"><b>' + st.id + '</b>' + esc(pick(st.title)) + '<br>' + B('点击添加你的照片', 'Click to add your photo') + '<input type="file" accept="image/*" hidden></label>';
+    var badge = '<div class="badge">' + st.id + ' · ' + (st.mode === 'sample' ? B('样图', 'Sample') : B('现场照片', 'Site photo')) + '</div>';
     st.el.innerHTML =
       '<div class="tabs noprint">' +
-      '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">样图 Sample</button>' +
-      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">我的照片 My photo' + (st.mine ? ' ✓' : '') + '</button>' +
-      (st.mode === 'mine' && st.mine ? '<label class="btn">更换 Change<input type="file" accept="image/*" hidden></label><button type="button" data-a="remove">移除 Remove</button>' : '') +
+      '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">' + B('样图', 'Sample') + '</button>' +
+      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">' + B('我的照片', 'My photo') + (st.mine ? ' ✓' : '') + '</button>' +
+      (st.mode === 'mine' && st.mine ? '<label class="btn">' + B('更换', 'Change') + '<input type="file" accept="image/*" hidden></label><button type="button" data-a="remove">' + B('移除', 'Remove') + '</button>' : '') +
       '</div>' + frame + badge;
     st.el.querySelectorAll('.tabs button').forEach(function (b) {
       b.onclick = function () {
@@ -433,7 +450,7 @@ var SAMPLES = {};
 
   /* ---------- reset ---------- */
   window.resetAll = function () {
-    if (!confirm('清空机器编号、出生证明内容和所有“我的照片”，开始下一台机器？\nClear the machine ID, certificate fields and all “My photo” images for the next machine?')) return;
+    if (!confirm(B('清空机器编号、出生证明内容和所有“我的照片”，开始下一台机器？', 'Clear the machine ID, certificate fields and all “My photo” images for the next machine?', true))) return;
     for (var k in FIELDS) document.getElementById(FIELDS[k]).value = '';
     Object.keys(slots).forEach(function (id) { slots[id].mine = null; slots[id].mode = 'sample'; render(slots[id]); });
     sync(); status('');
@@ -455,10 +472,10 @@ var SAMPLES = {};
   var hasFS = typeof window.showDirectoryPicker === 'function';
 
   window.chooseFolder = function () {
-    if (!hasFS) { status('这个浏览器不支持选择文件夹。请用电脑上的 Chrome 或 Edge。\nThis browser cannot pick a folder. Use Chrome or Edge on a computer.', 'err'); return; }
+    if (!hasFS) { status(B('这个浏览器不支持选择文件夹。请用电脑上的 Chrome 或 Edge。', 'This browser cannot pick a folder. Use Chrome or Edge on a computer.', true), 'err'); return; }
     window.showDirectoryPicker({ mode: 'readwrite' }).then(function (h) {
-      return idbSet('dir', h).then(function () { status('已选择文件夹 Folder selected: ' + h.name + '（请确认这是公司 OneDrive 里的指定文件夹 · make sure it is the company OneDrive folder）', 'ok'); });
-    }).catch(function (e) { if (e && e.name !== 'AbortError') status('选择失败 Failed: ' + e.message, 'err'); });
+      return idbSet('dir', h).then(function () { status(B('已选择文件夹：', 'Folder selected: ') + h.name + B('（请确认这是公司 OneDrive 里的指定文件夹）', ' (make sure it is the company OneDrive folder)'), 'ok'); });
+    }).catch(function (e) { if (e && e.name !== 'AbortError') status(B('选择失败：', 'Failed: ') + e.message, 'err'); });
   };
 
   function safeName(s) { return s.trim().replace(/[\\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_'); }
@@ -500,55 +517,55 @@ var SAMPLES = {};
   function offerShare(blob, name) {
     var box = document.getElementById('shareBox'); box.innerHTML = '';
     var file = new File([blob], name, { type: 'application/pdf' });
-    status('PDF 已生成：' + name + '\n这个浏览器不能直接存到指定文件夹。请点下面的按钮，选择 OneDrive 并选好文件夹。\nPDF ready. This browser cannot save into a chosen folder. Tap a button below, then pick OneDrive and the folder.', 'ok');
+    status(B('PDF 已生成：', 'PDF ready: ') + name + '\n' + B('这个浏览器不能直接存到指定文件夹。请点下面的按钮，选择 OneDrive 并选好文件夹。', 'This browser cannot save into a chosen folder. Tap a button below, then pick OneDrive and the folder.'), 'ok');
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       var b = document.createElement('button'); b.className = 'primary';
-      b.textContent = '3. 分享 / 存到 OneDrive · Share to OneDrive';
+      b.textContent = B('3. 分享 / 存到 OneDrive', '3. Share to OneDrive');
       b.onclick = function () {
-        navigator.share({ files: [file], title: name }).catch(function (e) { if (e && e.name !== 'AbortError') status('分享失败 Share failed: ' + e.message, 'err'); });
+        navigator.share({ files: [file], title: name }).catch(function (e) { if (e && e.name !== 'AbortError') status(B('分享失败：', 'Share failed: ') + e.message, 'err'); });
       };
       box.appendChild(b);
     }
-    var d = document.createElement('button'); d.textContent = '下载 PDF · Download PDF';
+    var d = document.createElement('button'); d.textContent = B('下载 PDF', 'Download PDF');
     d.onclick = function () { download(blob, name); };
     box.appendChild(d);
   }
 
   window.savePdf = function () {
     var mid = document.getElementById('f-mid').value;
-    if (!mid.trim()) { status('请先在页面上方填写机器编号。 Enter the Machine ID at the top first.', 'err'); document.getElementById('f-mid').focus(); return; }
+    if (!mid.trim()) { status(B('请先在页面上方填写机器编号。', 'Enter the Machine ID at the top first.'), 'err'); document.getElementById('f-mid').focus(); return; }
     var name = safeName(mid) + '.pdf';
 
     var missing = Object.keys(slots).filter(function (id) { return !slots[id].mine; });
-    if (missing.length && !confirm('以下位置还没有现场照片：\n' + missing.join('、') + '\n\n仍然保存 PDF？\nThese slots have no site photo yet: ' + missing.join(', ') + '\n\nSave the PDF anyway?')) return;
+    if (missing.length && !confirm(B('以下位置还没有现场照片：', 'These slots have no site photo yet:') + '\n' + missing.join(', ') + '\n\n' + B('仍然保存 PDF？', 'Save the PDF anyway?'))) return;
 
     var btn = document.getElementById('b-save');
-    btn.disabled = true; document.getElementById('shareBox').innerHTML = ''; status('正在生成 PDF… Generating PDF…');
+    btn.disabled = true; document.getElementById('shareBox').innerHTML = ''; status(B('正在生成 PDF…', 'Generating PDF…'));
 
     makePdf().then(function (blob) {
       if (!hasFS) { offerShare(blob, name); return; }
       return getDir().then(function (dir) {
-        if (!dir) { download(blob, name); status('还没有选择保存文件夹，所以已下载到下载文件夹：' + name + '。请先点“1. 选择保存文件夹”。\nNo folder chosen yet, so the file went to Downloads. Click “1. Choose folder” first.', 'err'); return; }
+        if (!dir) { download(blob, name); status(B('还没有选择保存文件夹，所以已下载到下载文件夹：', 'No folder chosen yet, so the file went to Downloads: ') + name + '\n' + B('请先点“1. 选择保存文件夹”。', 'Click “1. Choose folder” first.'), 'err'); return; }
         return dir.getFileHandle(name).then(function () { return true; }, function () { return false; }).then(function (exists) {
-          if (exists && !confirm(name + ' 已存在，要覆盖吗？\n' + name + ' already exists. Overwrite?')) { status('已取消 Cancelled'); return; }
+          if (exists && !confirm(B(name + ' 已存在，要覆盖吗？', name + ' already exists. Overwrite?'))) { status(B('已取消', 'Cancelled')); return; }
           return dir.getFileHandle(name, { create: true }).then(function (fh) { return fh.createWritable(); }).then(function (w) {
             return w.write(blob).then(function () { return w.close(); });
-          }).then(function () { status('已保存 Saved: ' + dir.name + ' / ' + name, 'ok'); });
+          }).then(function () { status(B('已保存：', 'Saved: ') + dir.name + ' / ' + name, 'ok'); });
         });
       });
-    }).catch(function (e) { status('保存失败 Failed: ' + (e && e.message || e), 'err'); })
+    }).catch(function (e) { status(B('保存失败：', 'Failed: ') + (e && e.message || e), 'err'); })
       .then(function () { btn.disabled = false; });
   };
 
-  if (hasFS) idbGet('dir').then(function (h) { if (h) status('当前保存文件夹 Save folder: ' + h.name); }).catch(function () {});
-  else status('提示：这个浏览器不能直接选文件夹，PDF 会下载到“下载”文件夹。建议用电脑上的 Chrome 或 Edge。\nTip: this browser cannot pick a folder, so the PDF goes to Downloads. Use Chrome or Edge on a computer.');
+  if (hasFS) idbGet('dir').then(function (h) { if (h) status(B('当前保存文件夹：', 'Save folder: ') + h.name); }).catch(function () {});
+  else status(B('提示：这个浏览器不能直接选文件夹，PDF 会下载到“下载”文件夹。建议用电脑上的 Chrome 或 Edge。', 'Tip: this browser cannot pick a folder, so the PDF goes to Downloads. Use Chrome or Edge on a computer.', true));
 
   /* ---------- draft: auto-save in this browser, restored on refresh ---------- */
   var ready = false, saveTimer = null;
   function collect() {
     var f = {}; for (var k in FIELDS) f[k] = document.getElementById(FIELDS[k]).value;
     var ph = {}; Object.keys(slots).forEach(function (id) { if (slots[id].mine) ph[id] = slots[id].mine; });
-    return { f: f, photos: ph };
+    return { f: f, photos: ph, lang: LANG };
   }
   window.scheduleSave = function () {
     if (!ready) return;
@@ -558,11 +575,13 @@ var SAMPLES = {};
   idbGet('draft').then(function (d) {
     if (!d) return;
     for (var k in FIELDS) if (d.f && d.f[k]) document.getElementById(FIELDS[k]).value = d.f[k];
+    if (d.lang && d.lang !== 'both') window.setLang(d.lang);
     Object.keys(d.photos || {}).forEach(function (id) {
       if (slots[id]) { slots[id].mine = d.photos[id]; slots[id].mode = 'mine'; render(slots[id]); }
     });
   }).catch(function () {}).then(function () { ready = true; sync(); });
 
+  applyLang();
   sync();
 })();
 </script>
