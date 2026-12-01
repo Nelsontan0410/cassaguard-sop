@@ -69,26 +69,26 @@
   canvas#sig { width:100%; height:170px; border:1px solid var(--line); border-radius:8px; background:#fff; touch-action:none; display:block; margin-top:4px; }
 
   /* formal report (rendered off-screen for the PDF and for print) */
-  #pdfRoot { width:700px; background:#fff; color:#111; font-size:12px; line-height:1.45; padding:0; }
-  #pdfRoot .lhead { display:flex; gap:14px; align-items:center; border-bottom:3px solid #0b5cad; padding-bottom:10px; }
-  #pdfRoot .lhead img { width:72px; height:72px; object-fit:contain; }
-  #pdfRoot .lhead .co { font-size:18px; font-weight:700; }
-  #pdfRoot .lhead .ct { font-size:11px; color:#444; line-height:1.5; margin-top:3px; }
-  #pdfRoot h1.rt { font-size:20px; margin:14px 0 2px; letter-spacing:.5px; }
-  #pdfRoot .rno { font-size:12px; color:#444; margin-bottom:8px; }
-  #pdfRoot h2.sh { font-size:13px; margin:14px 0 4px; padding:4px 8px; background:#eaf1fa; border-left:4px solid #0b5cad; border-bottom:none; }
-  #pdfRoot table { width:100%; border-collapse:collapse; margin-top:4px; }
-  #pdfRoot td, #pdfRoot th { border:1px solid #bbb; padding:5px 8px; text-align:left; vertical-align:top; font-size:11.5px; }
-  #pdfRoot th { background:#f3f3f3; width:30%; font-weight:600; }
-  #pdfRoot table.grid4 th { width:18%; }
-  #pdfRoot .ph { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
-  #pdfRoot .ph div { break-inside:avoid; }
-  #pdfRoot .ph img { width:100%; height:150px; object-fit:contain; background:#111; }
-  #pdfRoot .ph span { display:block; font-size:10.5px; color:#444; }
-  #pdfRoot .sig img { height:70px; max-width:100%; object-fit:contain; }
-  #pdfRoot .foot { margin-top:16px; padding-top:6px; border-top:1px solid #bbb; font-size:10.5px; color:#555; text-align:center; }
-  #pdfRoot .tag-ok { color:#1b7f3b; font-weight:600; } #pdfRoot .tag-fu { color:#b3261e; font-weight:600; }
-  #pdfRoot .avoid { break-inside:avoid; }
+  .rpt { width:700px; background:#fff; color:#111; font-size:12px; line-height:1.45; padding:0; }
+  .rpt .lhead { display:flex; gap:14px; align-items:center; border-bottom:3px solid #0b5cad; padding-bottom:10px; }
+  .rpt .lhead img { width:72px; height:72px; object-fit:contain; }
+  .rpt .lhead .co { font-size:18px; font-weight:700; }
+  .rpt .lhead .ct { font-size:11px; color:#444; line-height:1.5; margin-top:3px; }
+  .rpt h1.rt { font-size:20px; margin:14px 0 2px; letter-spacing:.5px; }
+  .rpt .rno { font-size:12px; color:#444; margin-bottom:8px; }
+  .rpt h2.sh { font-size:13px; margin:14px 0 4px; padding:4px 8px; background:#eaf1fa; border-left:4px solid #0b5cad; border-bottom:none; }
+  .rpt table { width:100%; border-collapse:collapse; margin-top:4px; }
+  .rpt td, .rpt th { border:1px solid #bbb; padding:5px 8px; text-align:left; vertical-align:top; font-size:11.5px; }
+  .rpt th { background:#f3f3f3; width:30%; font-weight:600; }
+  .rpt table.grid4 th { width:18%; }
+  .rpt .ph { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
+  .rpt .ph div { break-inside:avoid; }
+  .rpt .ph img { width:100%; height:150px; object-fit:contain; background:#111; }
+  .rpt .ph span { display:block; font-size:10.5px; color:#444; }
+  .rpt .sig img { height:70px; max-width:100%; object-fit:contain; }
+  .rpt .foot { margin-top:16px; padding-top:6px; border-top:1px solid #bbb; font-size:10.5px; color:#555; text-align:center; }
+  .rpt .tag-ok { color:#1b7f3b; font-weight:600; } .rpt .tag-fu { color:#b3261e; font-weight:600; }
+  .rpt .avoid { break-inside:avoid; }
   .badge { margin:8px 0 4px; padding:8px 10px; border-radius:8px; font-size:14px; font-weight:600; background:#eef1f6; color:var(--quiet); }
   .badge.due { background:#fde8e6; color:var(--bad); }
   .badge.soon { background:#fff3d6; color:#8a5a00; }
@@ -106,6 +106,20 @@
   .bi .zh, .bi .en { display:inline !important; margin:0 !important; font-size:inherit !important; color:inherit !important; }
   body.only-zh .bi .en { display:none !important; }
   body.only-en .bi .zh { display:none !important; }
+  .ov { position:fixed; left:0; top:0; right:0; bottom:0; z-index:100; background:#fff; display:none; flex-direction:column; }
+  .ovbar { display:flex; gap:8px; padding:10px; align-items:center; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .ovbar b { flex:1; }
+  #sigCv { flex:1; width:100%; touch-action:none; background:#fff; display:block; }
+  .prevScroll { flex:1; overflow:auto; padding:10px; background:#dfe3ea; }
+  #prevBody { background:#fff; padding:18px; margin:0 auto; box-shadow:0 1px 6px rgba(0,0,0,.2); }
+  .sigprev { margin-top:8px; }
+  .sigprev img { max-height:90px; max-width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; padding:6px; display:block; margin-bottom:8px; }
+  .orow { display:grid; grid-template-columns:1fr 90px 40px; gap:8px; margin-top:8px; }
+  .orow input { margin-top:0; }
+  .orow button { padding:0; font-size:20px; }
+  .sumbox { margin-top:8px; padding:10px 12px; border-radius:8px; background:#f4f8fd; border:1px solid #cfe0f3; font-size:14px; }
+  .sumbox h4 { margin:8px 0 2px; font-size:13px; color:var(--accent); } .sumbox h4:first-child { margin-top:0; }
+  .sumbox ul { margin:0; padding-left:20px; } .sumbox li.fu { color:var(--bad); font-weight:600; }
   @media print {
     body { background:#fff; }
     .noprint { display:none !important; }
@@ -242,9 +256,15 @@
     <div class="slot" data-img="IMG-06" data-optional="1" data-title="药剂添加 · Chemical added" id="slot-chem" style="display:none"></div>
   </div></div>
 <div class="step"><div class="no">7</div><div class="body">
-    <span class="zh">两次整套更换之间，个别喷嘴有问题的，单独清洗或更换，记录在这里。其他更换的零件也记在这里。</span>
-    <span class="en">Between full nozzle replacements, clean or replace individual problem nozzles and record them here. Record any other parts replaced too.</span>
-    <div class="grid one"><label class="f"><span class="bi"><span class="zh">个别喷嘴处理</span> <span class="en">Individual nozzle work</span></span><input type="text" data-f="m-noznote"></label><label class="f"><span class="bi"><span class="zh">其他更换零件</span> <span class="en">Other parts replaced</span></span><input type="text" data-f="m-other"></label></div>
+    <span class="zh">两次整套更换之间，个别喷嘴有问题的，单独清洗或更换：填写处理了几粒喷嘴。其他更换的零件，逐行记录，需要几行就加几行。</span>
+    <span class="en">Between full nozzle replacements, clean or replace individual problem nozzles: enter how many were handled. Record other parts replaced one per row, add as many rows as needed.</span>
+    <div class="grid one">
+      <label class="f"><span class="bi"><span class="zh">个别处理的喷嘴数量</span> <span class="en">Number of nozzles handled individually</span></span><input type="number" min="0" inputmode="numeric" data-f="m-nozcount"></label>
+      <label class="f"><span class="bi"><span class="zh">备注</span> <span class="en">Remarks</span></span><input type="text" data-f="m-noznote"></label>
+    </div>
+    <div style="margin-top:12px;font-size:14px;color:var(--quiet)"><span class="bi"><span class="zh">其他更换零件</span> <span class="en">Other parts replaced</span></span></div>
+    <div id="otherRows"></div>
+    <div class="bar noprint" style="margin-top:6px"><button type="button" onclick="addOther()">+ <span class="bi"><span class="zh">添加一行</span> <span class="en">Add row</span></span></button></div>
   </div></div>
 <div class="step"><div class="no">8</div><div class="body">
     <span class="zh">通知客户负责人后再试喷。</span>
@@ -273,15 +293,15 @@
 <div class="card">
   <h2><span class="bi"><span class="zh">四、收尾</span> <span class="en">Wrap-up</span></span></h2>
   <div class="step"><div class="no">1</div><div class="body">
-    <span class="zh">记录发现的问题和建议。</span>
-    <span class="en">Record any issues found and recommendations.</span>
-    <label class="f" style="margin-top:8px"><span class="bi"><span class="zh">问题和建议</span> <span class="en">Issues and recommendations</span></span><textarea data-f="w-issues"></textarea></label>
+    <span class="zh">下面的总结由系统根据上面的记录自动生成，不用再填，只需补充备注。</span>
+    <span class="en">The summary below is generated from the records above. No need to enter it again, just add remarks.</span>
+    <div id="autoSum" class="sumbox"></div>
+    <label class="f" style="margin-top:8px"><span class="bi"><span class="zh">备注</span> <span class="en">Remarks</span></span><textarea data-f="w-issues"></textarea></label>
   </div></div>
   <div class="step"><div class="no">2</div><div class="body">
-    <span class="zh">请客户在下面签名，并写上名字和日期。</span>
-    <span class="en">Ask the customer to sign below and write their name and date.</span>
-    <canvas id="sig"></canvas>
-    <div class="bar noprint" style="margin-top:6px"><button type="button" onclick="clearSig()"><span class="bi"><span class="zh">清除签名</span> <span class="en">Clear signature</span></span></button></div>
+    <span class="zh">点击“点击签名”，手机会全屏，让客户在全屏上签名，再写上名字和日期。</span>
+    <span class="en">Tap “Tap to sign”. The screen goes full-size for the customer to sign, then enter their name and date.</span>
+    <div id="sigBox" class="sigprev"></div>
     <div class="grid">
       <label class="f"><span class="bi"><span class="zh">客户姓名</span> <span class="en">Customer name</span></span><input type="text" data-f="w-custname"></label>
       <label class="f"><span class="bi"><span class="zh">日期</span> <span class="en">Date</span></span><input type="date" data-f="w-custdate"></label>
@@ -297,8 +317,9 @@
 <div class="card noprint">
   <h2><span class="bi"><span class="zh">保存</span> <span class="en">Save</span></span></h2>
   <div class="bar">
+    <button type="button" onclick="openPreview()"><span class="bi"><span class="zh">预览报告</span> <span class="en">Preview report</span></span></button>
     <button id="b-folder" onclick="chooseFolder()"><span class="bi"><span class="zh">1. 选择保存文件夹</span> <span class="en">1. Choose folder</span></span></button>
-    <button id="b-save" class="primary" onclick="savePdf()"><span class="bi"><span class="zh">2. 保存为</span><span class="en">PDF</span> <span class="en">2. Save as PDF</span></span></button>
+    <button id="b-save" class="primary" onclick="savePdf()"><span class="bi"><span class="zh">2. 保存为 PDF</span> <span class="en">2. Save as PDF</span></span></button>
     <button onclick="resetAll()"><span class="bi"><span class="zh">新一份报告 · 清空</span> <span class="en">New report / Reset</span></span></button>
   </div>
   <div id="status"></div>
@@ -308,7 +329,21 @@
 </div>
 
 <!-- 正式报告（用于生成 PDF）-->
-<div id="pdfRoot" style="position:absolute;left:-10000px;top:0"></div>
+<div id="pdfRoot" class="rpt" style="position:absolute;left:-10000px;top:0"></div>
+
+<div id="sigOv" class="ov">
+  <div class="ovbar">
+    <b><span class="bi"><span class="zh">请客户在下面签名</span> <span class="en">Customer: please sign below</span></span></b>
+    <button type="button" onclick="sigClear()"><span class="bi"><span class="zh">清除</span> <span class="en">Clear</span></span></button>
+    <button type="button" onclick="sigClose()"><span class="bi"><span class="zh">取消</span> <span class="en">Cancel</span></span></button>
+    <button type="button" class="primary" onclick="sigDone()"><span class="bi"><span class="zh">完成</span> <span class="en">Done</span></span></button>
+  </div>
+  <canvas id="sigCv"></canvas>
+</div>
+<div id="prevOv" class="ov">
+  <div class="ovbar"><b><span class="bi"><span class="zh">报告预览</span> <span class="en">Report preview</span></span></b><button type="button" class="primary" onclick="closePreview()"><span class="bi"><span class="zh">关闭</span> <span class="en">Close</span></span></button></div>
+  <div class="prevScroll"><div id="prevBody" class="rpt"></div></div>
+</div>
 
 <script>
 var SAMPLES = {};
@@ -322,7 +357,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
 
 <script>
 (function () {
-  var slots = {}, sig = { has: false }, logo = null;
+  var slots = {};
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -330,7 +365,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function val(id) { var e = $('[data-f="' + id + '"]'); return e ? e.value : ''; }
   function chk(id) { var e = $('[data-c="' + id + '"]'); return !!(e && e.checked); }
-  function status(msg, cls) { var s = $('#status'); s.textContent = msg; s.className = cls || ''; }
+  function status(msg, cls) { var s = $('#status'); s.textContent = msg; s.className = cls || ''; s.removeAttribute('data-tip'); }
   function safeName(s) { return String(s).trim().replace(/[\\\/:*?"<>|]+/g, '_').replace(/\s+/g, '_'); }
 
   var LANG = 'both';
@@ -391,6 +426,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       : due.length ? B('本次（第 ' + v + ' 次服务）需要更换：', 'Replace this visit (visit ' + v + '): ') + due.join(SEP())
       : B('本次（第 ' + v + ' 次服务）没有周期零件要换', 'No scheduled part is due this visit (visit ' + v + ')');
     $('#slot-chem').style.display = chk('m-chem') ? '' : 'none';
+    if (window.renderSummary) window.renderSummary();
     $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
     var mid = val('f-mid'), d = val('f-date');
     $('#rnoHint').textContent = (mid && d) ? B('报告编号：', 'Report No.: ') + reportNo() + '\u00a0\u00a0' + B('文件名：', 'File: ') + fileName() : '';
@@ -428,7 +464,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       if (n) body += '<div class="pgrid' + (st.max > 1 ? '' : ' one') + '">' + st.photos.map(function (u, i) { return '<div class="pitem"><img alt="" src="' + u + '"><button type="button" class="x noprint" data-rm="' + i + '">×</button></div>'; }).join('') + '</div>';
       var inp = '<input type="file" accept="image/*" hidden' + (st.max - n > 1 ? ' multiple' : '') + '>';
       if (!n) body += '<label class="frame click"><b>' + st.id + '</b>' + title + '<br>' + B('点击添加你的照片', 'Click to add your photo') + (st.max > 1 ? '<br>' + B('最多 ' + st.max + ' 张', 'up to ' + st.max) : '') + inp + '</label>';
-      else if (n < st.max) body += '<label class="addbtn noprint">＋ ' + B('添加照片', 'Add photo') + ' (' + n + '/' + st.max + ')' + inp + '</label>';
+      else if (n < st.max) body += '<label class="addbtn noprint">+ ' + B('添加照片', 'Add photo') + ' (' + n + '/' + st.max + ')' + inp + '</label>';
     }
     st.el.innerHTML = '<div class="tabs noprint">' +
       '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">' + B('样图', 'Sample') + '</button>' +
@@ -446,26 +482,99 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     });
     save();
   }
-  window.__relang = function () { Object.keys(slots).forEach(function (id) { render(slots[id]); }); updateDue(); };
+  window.__relang = function () { Object.keys(slots).forEach(function (id) { render(slots[id]); }); renderSig(); renderOthers(); updateDue(); if ($('#status').getAttribute('data-tip') && window.__tip) window.__tip(); };
   $$('.slot[data-img]').forEach(buildSlot);
 
-  /* ---------- signature ---------- */
-  var cv = $('#sig'), ctx = cv.getContext('2d'), drawing = false;
-  function sizeCanvas(keep) {
-    var data = keep && sig.has ? cv.toDataURL() : null;
-    var w = cv.clientWidth || 600, h = cv.clientHeight || 170;
-    cv.width = w * 2; cv.height = h * 2; ctx.scale(2, 2);
-    ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
-    if (data) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, w, h); }; im.src = data; }
+  /* ---------- signature (full-screen) ---------- */
+  var sigImg = null, sigHas = false, sdraw = false, scv = $('#sigCv'), sctx = scv.getContext('2d');
+  function sizeSig() {
+    var w = scv.clientWidth || window.innerWidth, h = scv.clientHeight || (window.innerHeight - 60), r = window.devicePixelRatio || 1;
+    scv.width = Math.round(w * r); scv.height = Math.round(h * r);
+    sctx.setTransform(r, 0, 0, r, 0, 0); sctx.lineWidth = 3; sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.strokeStyle = '#111';
+    sigHas = false;
   }
-  function pos(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-  cv.addEventListener('pointerdown', function (e) { drawing = true; cv.setPointerCapture(e.pointerId); var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y + .1); ctx.stroke(); sig.has = true; e.preventDefault(); });
-  cv.addEventListener('pointermove', function (e) { if (!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
-  function endDraw() { if (drawing) { drawing = false; save(); } }
-  cv.addEventListener('pointerup', endDraw); cv.addEventListener('pointercancel', endDraw);
-  window.clearSig = function () { ctx.clearRect(0, 0, cv.width, cv.height); sig.has = false; save(); };
-  function sigData() { return sig.has ? cv.toDataURL('image/png') : null; }
-  sizeCanvas(false);
+  function spos(e) { var r = scv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  scv.addEventListener('pointerdown', function (e) { sdraw = true; scv.setPointerCapture(e.pointerId); var p = spos(e); sctx.beginPath(); sctx.moveTo(p.x, p.y); sctx.lineTo(p.x + .1, p.y + .1); sctx.stroke(); sigHas = true; e.preventDefault(); });
+  scv.addEventListener('pointermove', function (e) { if (!sdraw) return; var p = spos(e); sctx.lineTo(p.x, p.y); sctx.stroke(); e.preventDefault(); });
+  scv.addEventListener('pointerup', function () { sdraw = false; }); scv.addEventListener('pointercancel', function () { sdraw = false; });
+  window.openSig = function () {
+    var ov = $('#sigOv'); ov.style.display = 'flex'; document.body.style.overflow = 'hidden';
+    try { if (ov.requestFullscreen) ov.requestFullscreen().catch(function () {}); } catch (e) {}
+    try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () {}); } catch (e) {}
+    setTimeout(sizeSig, 80);
+  };
+  window.sigClear = function () { sizeSig(); };
+  window.sigClose = function () {
+    $('#sigOv').style.display = 'none'; document.body.style.overflow = '';
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+  };
+  window.sigDone = function () {
+    if (sigHas) {
+      var w = scv.width, h = scv.height, d = sctx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      if (x1 > x0 && y1 > y0) {
+        var pad = 12; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w, x1 + pad); y1 = Math.min(h, y1 + pad);
+        var cw = x1 - x0, ch = y1 - y0, sc = Math.min(1, 700 / cw), out = document.createElement('canvas');
+        out.width = Math.round(cw * sc); out.height = Math.round(ch * sc);
+        out.getContext('2d').drawImage(scv, x0, y0, cw, ch, 0, 0, out.width, out.height);
+        sigImg = out.toDataURL('image/png');
+      }
+    }
+    window.sigClose(); renderSig(); save();
+  };
+  function renderSig() {
+    $('#sigBox').innerHTML = (sigImg ? '<img alt="" src="' + sigImg + '">' : '') +
+      '<div class="bar noprint"><button type="button" class="primary" onclick="openSig()">' + (sigImg ? B('重新签名', 'Sign again') : B('点击签名', 'Tap to sign')) + '</button>' +
+      (sigImg ? '<button type="button" onclick="clearSig()">' + B('清除签名', 'Clear signature') + '</button>' : '') + '</div>';
+  }
+  window.clearSig = function () { sigImg = null; renderSig(); save(); };
+  function sigData() { return sigImg; }
+  renderSig();
+
+  /* ---------- other parts rows ---------- */
+  var others = [{ n: '', q: '' }];
+  function renderOthers() {
+    $('#otherRows').innerHTML = others.map(function (o, i) {
+      return '<div class="orow"><input type="text" data-oi="' + i + '" data-k="n" value="' + esc(o.n) + '" placeholder="' + B('零件名称', 'Part name') + '"><input type="number" min="0" inputmode="numeric" data-oi="' + i + '" data-k="q" value="' + esc(o.q) + '" placeholder="' + B('数量', 'Qty') + '"><button type="button" class="noprint" data-orm="' + i + '">×</button></div>';
+    }).join('');
+    $$('#otherRows input').forEach(function (e) { e.addEventListener('input', function () { others[+e.getAttribute('data-oi')][e.getAttribute('data-k')] = e.value; renderSummary(); save(); }); });
+    $$('#otherRows button').forEach(function (b) { b.onclick = function () { others.splice(+b.getAttribute('data-orm'), 1); if (!others.length) others.push({ n: '', q: '' }); renderOthers(); renderSummary(); save(); }; });
+  }
+  window.addOther = function () { others.push({ n: '', q: '' }); renderOthers(); save(); };
+  function othersList() { return others.filter(function (o) { return o.n.trim(); }); }
+  renderOthers();
+
+  /* ---------- automatic summary ---------- */
+  var CHK = [['i-tank', '水箱液位', 'Tank levels'], ['i-cab', '机柜内部', 'Cabinet interior'], ['i-app', 'App 在线', 'App online'], ['i-pipe', '管路', 'Pipeline'], ['i-noz', '喷嘴', 'Nozzles']];
+  function par(x) { return LANG === 'en' ? ' (' + x + ')' : '（' + x + '）'; }
+  function summary() {
+    var done = [], fu = [], names = [];
+    PARTS.forEach(function (p) { var i = partInfo(p); if (i.rep) names.push(B(p.zh, p.en)); else if (i.isDue) fu.push(B(p.zh + '到期但未更换', 'Due but not replaced: ' + p.en)); });
+    if (names.length) done.push(B('已更换：', 'Replaced: ') + names.join(SEP()));
+    if (chk('m-chem')) done.push(B('已添加药剂', 'Chemical added'));
+    var nc = parseInt(val('m-nozcount'), 10) || 0;
+    if (nc > 0) done.push(B('个别处理喷嘴 ' + nc + ' 粒', nc + ' nozzle(s) cleaned or replaced individually') + (val('m-noznote') ? par(val('m-noznote')) : ''));
+    othersList().forEach(function (o) { done.push(B('更换其他零件：', 'Other part replaced: ') + o.n + (o.q ? ' × ' + o.q : '')); });
+    if (val('r-alarm') === 'yes') fu.push(B('有报警记录（见照片）', 'Alarms recorded (see photos)'));
+    CHK.forEach(function (c) { if (val(c[0]) === 'fu') fu.push(B(c[1], c[2]) + B('：需跟进', ': follow-up needed') + (val(c[0] + '-n') ? par(val(c[0] + '-n')) : '')); });
+    if (val('s-even') === 'fu') fu.push(B('喷雾不均匀：需跟进', 'Mist not even: follow-up needed'));
+    if (val('s-leak') === 'fu') fu.push(B('试喷发现漏水：需跟进', 'Leak found during test spray: follow-up needed'));
+    return { done: done, fu: fu };
+  }
+  window.renderSummary = renderSummary;
+  function renderSummary() {
+    var m = summary(), h = '<h4>' + B('已完成', 'Work done') + '</h4>' + (m.done.length ? '<ul>' + m.done.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<div>-</div>') +
+      '<h4>' + B('需跟进', 'Follow-up') + '</h4>' + (m.fu.length ? '<ul>' + m.fu.map(function (x) { return '<li class="fu">' + esc(x) + '</li>'; }).join('') + '</ul>' : '<div>' + B('未发现需要跟进的问题', 'No issues requiring follow-up') + '</div>');
+    $('#autoSum').innerHTML = h;
+  }
+
+  /* ---------- preview ---------- */
+  window.openPreview = function () {
+    var ov = $('#prevOv'), pb = $('#prevBody'); pb.innerHTML = buildReport(); ov.style.display = 'flex'; document.body.style.overflow = 'hidden';
+    pb.style.zoom = Math.min(1, (window.innerWidth - 20) / 760);
+  };
+  window.closePreview = function () { $('#prevOv').style.display = 'none'; $('#prevBody').innerHTML = ''; document.body.style.overflow = ''; };
 
   /* ---------- draft (auto-save in this browser) ---------- */
   var DB = 'cg-sop', STORE = 'kv';
@@ -479,7 +588,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     $$('[data-f]').forEach(function (e) { f[e.getAttribute('data-f')] = e.value; });
     $$('[data-c]').forEach(function (e) { c[e.getAttribute('data-c')] = e.checked; });
     Object.keys(slots).forEach(function (id) { if (slots[id].photos.length) ph[id] = slots[id].photos; });
-    return { f: f, c: c, photos: ph, sig: sigData(), lang: LANG };
+    return { f: f, c: c, photos: ph, sig: sigImg, others: others, lang: LANG };
   }
   function save() { if (!ready) return; clearTimeout(timer); timer = setTimeout(function () { idbSet('draft-sr', collect()).catch(function () {}); }, 400); }
   document.addEventListener('input', function () { updateDue(); save(); });
@@ -491,7 +600,8 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     $$('[data-c]').forEach(function (e) { var k = e.getAttribute('data-c'); if (d.c && d.c[k]) e.checked = true; });
     Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { var v = d.photos[id]; slots[id].photos = Array.isArray(v) ? v : [v]; slots[id].mode = 'mine'; render(slots[id]); } });
     if (d.lang && d.lang !== 'both') window.setLang(d.lang);
-    if (d.sig) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, cv.clientWidth, cv.clientHeight); sig.has = true; }; im.src = d.sig; }
+    if (d.sig) { sigImg = d.sig; renderSig(); }
+    if (d.others && d.others.length) { others = d.others; renderOthers(); }
   }).catch(function () {}).then(function () { ready = true; updateDue(); });
 
   window.resetAll = function () {
@@ -499,7 +609,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     $$('[data-f]').forEach(function (e) { if (!e.getAttribute('data-keep')) e.value = ''; });
     $$('[data-c]').forEach(function (e) { e.checked = false; });
     Object.keys(slots).forEach(function (id) { slots[id].photos = []; slots[id].mode = 'sample'; render(slots[id]); });
-    window.clearSig(); updateDue(); status(''); $('#shareBox').innerHTML = ''; save();
+    others = [{ n: '', q: '' }]; renderOthers(); window.clearSig(); updateDue(); status(''); $('#shareBox').innerHTML = ''; save();
   };
 
   /* ---------- formal report ---------- */
@@ -542,7 +652,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
         return '<tr><td>' + B(p.zh, p.en) + '</td><td>' + iv + '</td><td>' + (i.rep ? B('已更换', 'Replaced') : '<span class="tag-fu">' + B('到期未更换', 'Due, not replaced') + '</span>') + '</td><td>' + (i.v ? nextTxt(i) : '-') + '</td></tr>';
       }).join('') + '</table>';
 
-    h += '<table style="margin-top:6px">' + tr(B('个别喷嘴处理', 'Individual nozzle work'), esc(val('m-noznote'))) + tr(B('其他更换零件', 'Other parts replaced'), esc(val('m-other'))) + '</table>';
+    h += '<table style="margin-top:6px">' + tr(B('个别处理的喷嘴数量', 'Nozzles handled individually'), esc(val('m-nozcount')) + (val('m-noznote') ? '\u00a0\u00a0' + esc(val('m-noznote')) : '')) + tr(B('其他更换零件', 'Other parts replaced'), othersList().map(function (o) { return esc(o.n) + (o.q ? ' × ' + esc(o.q) : ''); }).join('<br>')) + '</table>';
 
     h += '<h2 class="sh">' + B('试喷与检查', 'Test Spray and Checks') + '</h2><table>' +
       tr(B('已通知客户', 'Customer informed'), chk('s-notified') ? B('是', 'Yes') : '-') +
@@ -550,7 +660,11 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       tr(B('喷雾', 'Mist'), val('s-even') === 'ok' ? '<span class="tag-ok">' + B('均匀', 'Even') + '</span>' : val('s-even') === 'fu' ? '<span class="tag-fu">' + B('需跟进', 'Follow-up') + '</span>' : '-') +
       tr(B('漏水', 'Leaks'), val('s-leak') === 'ok' ? '<span class="tag-ok">' + B('无漏水', 'None') + '</span>' : val('s-leak') === 'fu' ? '<span class="tag-fu">' + B('有漏水', 'Leak found') + '</span>' : '-') + '</table>';
 
-    h += '<h2 class="sh">' + B('问题和建议', 'Issues and Recommendations') + '</h2><table>' + tr('', esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
+    var sm = summary();
+    h += '<h2 class="sh">' + B('总结与备注', 'Summary and Remarks') + '</h2><table>' +
+      tr(B('已完成', 'Work done'), sm.done.length ? sm.done.map(esc).join('<br>') : '-') +
+      tr(B('需跟进', 'Follow-up'), sm.fu.length ? sm.fu.map(function (x) { return '<span class="tag-fu">' + esc(x) + '</span>'; }).join('<br>') : B('未发现需要跟进的问题', 'No issues requiring follow-up')) +
+      tr(B('备注', 'Remarks'), esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
 
     var ph = []; Object.keys(slots).forEach(function (id) { if (!slots[id].internal) slots[id].photos.forEach(function (u, i) { ph.push({ u: u, c: id + (slots[id].photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + pick(slots[id].title) }); }); });
     if (ph.length) h += '<h2 class="sh">' + B('照片', 'Photos') + '</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
@@ -566,6 +680,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
 
   /* ---------- save folder / pdf ---------- */
   var hasFS = typeof window.showDirectoryPicker === 'function';
+  function showTip() { status(B('提示：这个浏览器不能直接选文件夹，PDF 会通过“分享”或下载保存。建议电脑用 Chrome 或 Edge。', 'Tip: this browser cannot pick a folder; the PDF is saved by Share or Download. Use Chrome or Edge on a computer.', true)); $('#status').setAttribute('data-tip', '1'); }
   window.chooseFolder = function () {
     if (!hasFS) { status(B('这个浏览器不支持选择文件夹。请用电脑上的 Chrome 或 Edge。', 'This browser cannot pick a folder. Use Chrome or Edge on a computer.', true), 'err'); return; }
     window.showDirectoryPicker({ mode: 'readwrite' }).then(function (h) {
@@ -633,9 +748,9 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     }).catch(function (e) { status(B('保存失败：', 'Failed: ') + (e && e.message || e), 'err'); }).then(function () { btn.disabled = false; });
   };
 
+  window.__tip = showTip;
   if (hasFS) idbGet('dir-sr').then(function (h) { if (h) status(B('当前保存文件夹：', 'Save folder: ') + h.name); }).catch(function () {});
-  else status(B('提示：这个浏览器不能直接选文件夹，PDF 会通过“分享”或下载保存。建议电脑用 Chrome 或 Edge。', 'Tip: this browser cannot pick a folder; the PDF is saved by Share or Download. Use Chrome or Edge on a computer.', true));
-  window.addEventListener('resize', function () { if (!drawing) sizeCanvas(true); });
+  else showTip();
   applyLang();
   updateDue();
 })();
