@@ -130,6 +130,7 @@
   <div class="grid">
     <label class="f">机器编号 Machine ID（文件名 · file name）<input type="text" data-f="f-mid" placeholder="例如 QW-WS-11857"></label>
     <label class="f">服务日期 Service date（文件名 · file name）<input type="date" data-f="f-date"></label>
+    <label class="f">第几次服务 Visit number（每月一次 monthly）<input type="number" min="1" inputmode="numeric" data-f="f-visit" placeholder="例如 3"></label>
     <label class="f">型号 Model
       <select data-f="f-model"><option value="">--</option><option>MW-4-750 (Mist Wizard, 750 W)</option><option>MW-4-1500 (Mist Wizard Pro, 1,500 W)</option></select></label>
     <label class="f">技术员 Technician<input type="text" data-f="f-tech"></label>
@@ -224,12 +225,12 @@
     <div class="row"><div class="t"></div><select data-f="i-app"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-app-n" placeholder="备注 Note"></div>
   </div></div>
 <div class="step"><div class="no">5</div><div class="body">
-    <span class="zh">更换周期零件。系统按上次更换日期算出本次要换什么，按下面的提示执行，换完打勾。</span>
-    <span class="en">Replace scheduled parts. The page works out what is due from the last replacement date. Follow the prompts, tick when done.</span>
+    <span class="zh">更换周期零件。系统按“第几次服务”算出本次要换什么，按下面的提示执行，换完打勾。</span>
+    <span class="en">Replace scheduled parts. The page works out what is due from the visit number. Follow the prompts, tick when done.</span>
     <div class="dueSum big"></div>
-    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-filter-last"></label><div class="due" id="due-filter"></div></div>
-    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-nozzle-last"></label><div class="due" id="due-nozzle"></div></div>
-    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-oil-last"></label><div class="due" id="due-oil"></div></div>
+    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-filter"></div></div>
+    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-nozzle"></div></div>
+    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><div class="due" id="due-oil"></div></div>
   </div></div>
 <div class="step"><div class="no">6</div><div class="body">
     <span class="zh">补充药剂，记录本次填充次数。</span>
@@ -350,47 +351,27 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     { key: 'oil', zh: '泵油', en: 'Pump oil', months: 12, label: '每 1 年 · every 1 year' }
   ];
   function partInfo(p) {
-    var rep = chk('p-' + p.key + '-rep'), last = val('p-' + p.key + '-last'), svc = val('f-date');
-    var base = rep ? svc : last;
-    return { rep: rep, last: last, base: base, due: base ? addMonths(base, p.months) : '' };
+    var v = parseInt(val('f-visit'), 10) || 0, m = p.months, rep = chk('p-' + p.key + '-rep');
+    var due = v > 0 && v % m === 0, nextV = v > 0 ? (Math.floor(v / m) + 1) * m : 0, svc = val('f-date');
+    return { v: v, rep: rep, isDue: due, nextV: nextV, nextDate: (v > 0 && svc) ? addMonths(svc, nextV - v) : '' };
   }
-  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function updateDue() {
-    var svc = val('f-date') || today(), due = [], nores = [];
+    var due = [], v = parseInt(val('f-visit'), 10) || 0;
     PARTS.forEach(function (p) {
-      var i = partInfo(p), el = $('#due-' + p.key), bd = $('#st-' + p.key), last = i.last, nd = last ? addMonths(last, p.months) : '';
-      el.textContent = i.due ? '下次到期 Next due：' + i.due : '';
-      var cls = '', msg = '';
-      if (i.rep) { cls = 'ok'; msg = '已更换 Replaced ✓'; }
-      else if (!last) { msg = '没有上次更换记录：请填写上次更换日期 · No record: enter the last replacement date'; nores.push(p.zh); }
-      else if (svc >= nd) { cls = 'due'; msg = '⚠ 本次必须更换 · REPLACE THIS VISIT（到期 due ' + nd + '）'; due.push(p.zh); }
-      else if (svc >= addMonths(nd, -1)) { cls = 'soon'; msg = '下个月到期，请备好备件 · Due next month, bring a spare（' + nd + '）'; }
-      else { cls = 'ok'; msg = '未到期 · Not due（到期 due ' + nd + '）'; }
+      var i = partInfo(p), el = $('#due-' + p.key), bd = $('#st-' + p.key), cls = '', msg = '';
+      el.textContent = v ? '下次更换 Next：第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : '') : '';
+      if (!v) msg = '请先在上面填写“第几次服务” · Enter the visit number above first';
+      else if (i.rep) { cls = 'ok'; msg = '已更换 Replaced ✓'; }
+      else if (i.isDue) { cls = 'due'; msg = '⚠ 本次必须更换 · REPLACE THIS VISIT（第 ' + v + ' 次服务）'; due.push(p.zh); }
+      else if (i.nextV - v === 1) { cls = 'soon'; msg = '下个月（第 ' + i.nextV + ' 次）要换，请备好备件 · Due next visit, bring a spare'; }
+      else { cls = 'ok'; msg = '本次不用换 · Not due（下次第 ' + i.nextV + ' 次服务）'; }
       bd.className = 'badge ' + cls; bd.textContent = msg;
     });
-    var t = '';
-    if (due.length) t = '本次需要更换 Replace this visit：' + due.join('、');
-    else if (nores.length) t = '请先填写上次更换日期：' + nores.join('、') + ' · Enter last replacement dates first';
-    else t = '本次没有周期零件到期 · No scheduled part is due this visit';
+    var t = !v ? '请先填写“第几次服务” · Enter the visit number first' : due.length ? '本次（第 ' + v + ' 次服务）需要更换 Replace this visit：' + due.join('、') : '本次（第 ' + v + ' 次服务）没有周期零件要换 · No scheduled part due';
     $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
     var mid = val('f-mid'), d = val('f-date');
     $('#rnoHint').textContent = (mid && d) ? '报告编号 Report No.：' + reportNo() + '　文件名 File：' + fileName() : '';
   }
-  function histKey() { return 'hist-' + val('f-mid').trim().toUpperCase(); }
-  function loadHist() {
-    if (!val('f-mid').trim()) return;
-    idbGet(histKey()).then(function (h) {
-      if (!h) return;
-      PARTS.forEach(function (p) { var e = $('[data-f="p-' + p.key + '-last"]'); if (e && !e.value && h[p.key]) e.value = h[p.key]; });
-      updateDue(); save();
-    }).catch(function () {});
-  }
-  function saveHist() {
-    if (!val('f-mid').trim()) return;
-    var h = {}; PARTS.forEach(function (p) { var i = partInfo(p); if (i.base) h[p.key] = i.base; });
-    idbSet(histKey(), h).catch(function () {});
-  }
-  document.addEventListener('change', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-f') === 'f-mid') loadHist(); });
   function dstr(d) { return d ? d.replace(/-/g, '') : ''; }
   function reportNo() { return 'SR-' + safeName(val('f-mid')) + '-' + dstr(val('f-date')); }
   function fileName() { return safeName(val('f-mid')) + '_' + val('f-date') + '.pdf'; }
@@ -510,7 +491,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     h += '<h2 class="sh">客户与机器资料 Customer and Machine</h2><table>' +
       tr('客户 Customer', esc(val('f-cust'))) + tr('服务地点 Site', esc(val('f-site'))) + tr('客户联系人 Contact', esc(val('f-pic'))) +
       tr('机器编号 Machine ID', esc(val('f-mid'))) + tr('型号 Model', esc(val('f-model'))) +
-      tr('服务日期 Service date', esc(val('f-date'))) + tr('到达 / 离开 Arrival / Departure', esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
+      tr('服务日期 Service date', esc(val('f-date'))) + tr('第几次服务 Visit number', esc(val('f-visit'))) + tr('到达 / 离开 Arrival / Departure', esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
       tr('技术员 Technician', esc(val('f-tech'))) + '</table>';
 
     h += '<h2 class="sh">读数 Readings</h2><table>' +
@@ -522,10 +503,10 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
         return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
       }).join('') + tr('药剂填充次数 Chemical refills', esc(val('m-refill'))) + '</table>';
 
-    h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次到期 Next due</th></tr>' +
+    h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次更换 Next replacement</th></tr>' +
       PARTS.map(function (p) {
         var i = partInfo(p);
-        return '<tr><td>' + p.zh + ' ' + p.en + '</td><td>' + p.label + '</td><td>' + (i.rep ? '已更换 Replaced' : (i.last ? '上次 Last：' + esc(i.last) : '-')) + '</td><td>' + (i.due || '-') + '</td></tr>';
+        return '<tr><td>' + p.zh + ' ' + p.en + '</td><td>' + p.label + '</td><td>' + (i.rep ? '已更换 Replaced' : i.isDue ? '<span class="tag-fu">到期未更换 Due, not replaced</span>' : '无需更换 Not due') + '</td><td>' + (i.v ? '第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : '') : '-') + '</td></tr>';
       }).join('') + '</table>';
 
     h += '<table style="margin-top:6px">' + tr('个别喷嘴处理 Individual nozzle work', esc(val('m-noznote'))) + tr('其他更换零件 Other parts replaced', esc(val('m-other'))) + '</table>';
@@ -572,7 +553,6 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     });
   }
   function makePdf() {
-    saveHist();
     var root = $('#pdfRoot'); root.innerHTML = buildReport(); root.style.cssText = '';
     var opt = { margin: [10, 10, 12, 10], image: { type: 'jpeg', quality: 0.92 },
       html2canvas: { scale: 1.5, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 720 },
@@ -599,6 +579,8 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   window.savePdf = function () {
     if (!val('f-mid').trim() || !val('f-date')) { status('请先填写机器编号和服务日期。 Enter the Machine ID and service date first.', 'err'); return; }
     var warn = [];
+    if (!parseInt(val('f-visit'), 10)) warn.push('第几次服务 Visit number');
+    PARTS.forEach(function (p) { var i = partInfo(p); if (i.isDue && !i.rep) warn.push('本次到期的' + p.zh + '还没有打勾“已更换” · ' + p.en + ' is due but not ticked as replaced'); });
     if (!sigData()) warn.push('客户签名 Customer signature');
     if (!val('w-custname').trim()) warn.push('客户姓名 Customer name');
     if (!val('f-cust').trim()) warn.push('客户名称 Customer');
