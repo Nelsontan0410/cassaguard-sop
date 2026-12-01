@@ -95,38 +95,6 @@
   body.pdf-mode .sheet { display:block; break-before:page; }
   body.pdf-mode .machine-print { display:block !important; }
   .machine-print { display:none; margin-top:10px; font-size:15px; }
-
-  /* ===== UI refresh (CSS only: no content or behaviour changes) ===== */
-  :root { --ink:#16202e; --quiet:#667085; --line:#e4e7eb; --accent:#0f2a43; --accent2:#1f8a70; --bg:#f5f6f3; --ok:#1f8a70; --bad:#c0392b; --warn:#fbf3e0; --warnline:#c98a1b; }
-  html { -webkit-text-size-adjust:100%; }
-  body { background:var(--bg); -webkit-font-smoothing:antialiased; letter-spacing:.01em; }
-  header, section.stage, #cert, .wrap > .card { border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 2px rgba(16,32,46,.04), 0 8px 24px rgba(16,32,46,.05); }
-  header h1, .card h1 { color:var(--accent); letter-spacing:.01em; }
-  section.stage > h2, #cert h2, .wrap > .card > h2 { position:relative; font-size:17px; font-weight:700; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:10px; }
-  section.stage > h2::after, #cert h2::after, .wrap > .card > h2::after { content:''; position:absolute; left:0; bottom:-1px; width:44px; height:3px; border-radius:2px; background:var(--accent2); }
-  .step { border-bottom:1px solid #eef0f3; padding:16px 0; }
-  .no { background:transparent; color:var(--accent); border:1.5px solid var(--accent); flex:0 0 30px; height:30px; font-weight:600; font-size:13px; }
-  .body .en { color:var(--quiet); }
-  button { border-radius:10px; padding:10px 16px; border:1px solid #d5dae1; background:#fff; font-weight:500; transition:background .15s, border-color .15s, box-shadow .15s; }
-  button:hover { border-color:#b9c1cc; background:#fafbfc; }
-  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(15,42,67,.22); }
-  button.on:hover, button.primary:hover { background:#163a5a; }
-  button[onclick="resetAll()"] { color:var(--bad); background:transparent; border-color:transparent; }
-  button[onclick="resetAll()"]:hover { background:#fbeae7; }
-  input[type=text], input[type=date], input[type=time], input[type=number], select, textarea, .machine input, .grid input, .grid select { background:#f6f7f9; border:1px solid #e1e5ea; border-radius:10px; padding:11px 12px; font-size:16px; color:var(--ink); }
-  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(31,138,112,.15); }
-  input[type=checkbox] { accent-color:var(--accent2); }
-  label.f, .grid label, .machine label { font-size:12.5px; font-weight:500; color:var(--quiet); letter-spacing:.02em; }
-  .machine { border-top:1px solid var(--line); }
-  .frame { border:2px dashed #c3cad4; border-radius:12px; background:#f6f7f9; }
-  .frame b { color:var(--accent); }
-  .frame.has { border:1px solid var(--line); background:#111; }
-  .slot .tabs button, .slot .tabs label.btn { border-radius:10px; }
-  .slot .tabs label.btn { border-color:#d5dae1; }
-  .note { background:var(--warn); border-left:4px solid var(--warnline); border-radius:10px; }
-  .done { background:#eef4f2; border-radius:12px; color:var(--accent); }
-  #status.ok { color:var(--ok); } #status.err { color:var(--bad); }
-  body.pdf-mode header, body.pdf-mode section.stage, body.pdf-mode #cert { box-shadow:none; }
 </style>
 </head>
 <body>

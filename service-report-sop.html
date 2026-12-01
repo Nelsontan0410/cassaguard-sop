@@ -124,65 +124,6 @@
     body { background:#fff; }
     .noprint { display:none !important; }
   }
-
-  /* ===== UI refresh (CSS only: no content or behaviour changes) ===== */
-  :root { --ink:#16202e; --quiet:#667085; --line:#e4e7eb; --accent:#0f2a43; --accent2:#1f8a70; --bg:#f5f6f3; --ok:#1f8a70; --bad:#c0392b; --warn:#fbf3e0; --warnline:#c98a1b; }
-  html { -webkit-text-size-adjust:100%; }
-  body { background:var(--bg); -webkit-font-smoothing:antialiased; letter-spacing:.01em; }
-  header, section.stage, #cert, .wrap > .card { border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 2px rgba(16,32,46,.04), 0 8px 24px rgba(16,32,46,.05); }
-  header h1, .card h1 { color:var(--accent); letter-spacing:.01em; }
-  section.stage > h2, #cert h2, .wrap > .card > h2 { position:relative; font-size:17px; font-weight:700; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:10px; }
-  section.stage > h2::after, #cert h2::after, .wrap > .card > h2::after { content:''; position:absolute; left:0; bottom:-1px; width:44px; height:3px; border-radius:2px; background:var(--accent2); }
-  .step { border-bottom:1px solid #eef0f3; padding:16px 0; }
-  .no { background:transparent; color:var(--accent); border:1.5px solid var(--accent); flex:0 0 30px; height:30px; font-weight:600; font-size:13px; }
-  .body .en { color:var(--quiet); }
-  button { border-radius:10px; padding:10px 16px; border:1px solid #d5dae1; background:#fff; font-weight:500; transition:background .15s, border-color .15s, box-shadow .15s; }
-  button:hover { border-color:#b9c1cc; background:#fafbfc; }
-  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(15,42,67,.22); }
-  button.on:hover, button.primary:hover { background:#163a5a; }
-  button[onclick="resetAll()"] { color:var(--bad); background:transparent; border-color:transparent; }
-  button[onclick="resetAll()"]:hover { background:#fbeae7; }
-  input[type=text], input[type=date], input[type=time], input[type=number], select, textarea, .machine input, .grid input, .grid select { background:#f6f7f9; border:1px solid #e1e5ea; border-radius:10px; padding:11px 12px; font-size:16px; color:var(--ink); }
-  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(31,138,112,.15); }
-  input[type=checkbox] { accent-color:var(--accent2); }
-  label.f, .grid label, .machine label { font-size:12.5px; font-weight:500; color:var(--quiet); letter-spacing:.02em; }
-  .machine { border-top:1px solid var(--line); }
-  .frame { border:2px dashed #c3cad4; border-radius:12px; background:#f6f7f9; }
-  .frame b { color:var(--accent); }
-  .frame.has { border:1px solid var(--line); background:#111; }
-  .slot .tabs button, .slot .tabs label.btn { border-radius:10px; }
-  .slot .tabs label.btn { border-color:#d5dae1; }
-  .note { background:var(--warn); border-left:4px solid var(--warnline); border-radius:10px; }
-  .done { background:#eef4f2; border-radius:12px; color:var(--accent); }
-  #status.ok { color:var(--ok); } #status.err { color:var(--bad); }
-  body.pdf-mode header, body.pdf-mode section.stage, body.pdf-mode #cert { box-shadow:none; }
-
-  .part { border:1px solid var(--line); border-radius:14px; background:#fcfcfb; padding:12px 14px; }
-  .badge { border-radius:10px; font-weight:600; }
-  .badge.due { background:#fbeae7; color:var(--bad); }
-  .badge.soon { background:#fbf3e0; color:#8a5a00; }
-  .badge.ok { background:#e6f3ee; color:var(--ok); }
-  .dueSum { border-radius:12px; background:#f1f3f6; }
-  .dueSum.hot { background:#fbeae7; color:var(--bad); }
-  .sumbox { border-radius:12px; background:#f6f9f8; border:1px solid #d9e9e3; }
-  .sumbox h4 { color:var(--accent2); letter-spacing:.04em; }
-  .addbtn { border-radius:12px; border:2px dashed #c3cad4; color:var(--accent2); }
-  .pitem { border-radius:12px; }
-  .orow input { margin-top:0; }
-  .sigprev img { border-radius:12px; }
-  .ovbar { border-bottom:1px solid var(--line); }
-  #prevBody { border-radius:6px; }
-  /* customer-facing report (preview and PDF) */
-  .rpt .lhead { border-bottom:2px solid #0f2a43; }
-  .rpt h1.rt { color:#0f2a43; letter-spacing:.02em; }
-  .rpt .rno { color:#667085; }
-  .rpt h2.sh { background:none; border-left:none; border-bottom:1px solid #d5dae1; padding:2px 0 5px; margin:18px 0 6px; color:#1f8a70; font-weight:700; letter-spacing:.03em; }
-  .rpt td, .rpt th { border:none; border-bottom:1px solid #e4e7eb; padding:6px 8px; }
-  .rpt th { background:none; color:#667085; font-weight:500; }
-  .rpt tr:first-child th:not(:first-child) { border-bottom:1px solid #cfd5dc; }
-  .rpt .ph img { background:#f1f3f5; border:1px solid #e4e7eb; border-radius:4px; }
-  .rpt .tag-ok { color:#1f8a70; } .rpt .tag-fu { color:#c0392b; }
-  .rpt .foot { border-top:1px solid #d5dae1; color:#667085; }
 </style>
 </head>
 <body>
