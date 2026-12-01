@@ -366,6 +366,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       else if (i.nextV - v === 1) { cls = 'soon'; msg = '下个月（第 ' + i.nextV + ' 次）要换，请备好备件 · Due next visit, bring a spare'; }
       else { cls = 'ok'; msg = '本次不用换 · Not due（下次第 ' + i.nextV + ' 次服务）'; }
       bd.className = 'badge ' + cls; bd.textContent = msg;
+      bd.parentNode.style.display = (v && (i.isDue || i.rep)) ? '' : 'none';
     });
     var t = !v ? '请先填写“第几次服务” · Enter the visit number first' : due.length ? '本次（第 ' + v + ' 次服务）需要更换 Replace this visit：' + due.join('、') : '本次（第 ' + v + ' 次服务）没有周期零件要换 · No scheduled part due';
     $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
@@ -504,7 +505,8 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       }).join('') + tr('药剂填充次数 Chemical refills', esc(val('m-refill'))) + '</table>';
 
     h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次更换 Next replacement</th></tr>' +
-      PARTS.map(function (p) {
+      (PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; }).length ? '' : '<tr><td colspan="4">本次没有周期零件到期 No scheduled part due this visit</td></tr>') +
+      PARTS.filter(function (p) { var i = partInfo(p); return i.isDue || i.rep; }).map(function (p) {
         var i = partInfo(p);
         return '<tr><td>' + p.zh + ' ' + p.en + '</td><td>' + p.label + '</td><td>' + (i.rep ? '已更换 Replaced' : i.isDue ? '<span class="tag-fu">到期未更换 Due, not replaced</span>' : '无需更换 Not due') + '</td><td>' + (i.v ? '第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : '') : '-') + '</td></tr>';
       }).join('') + '</table>';
