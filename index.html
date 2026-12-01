@@ -20,6 +20,18 @@
   div.card { border-left:6px solid #9aa6bb; background:#fafbfd; }
   div.card h2 { color:#5b6577; }
   .soon { display:inline-block; margin-top:12px; font-size:13px; padding:3px 10px; border-radius:999px; background:#eef1f6; color:#5b6577; }
+
+  /* ===== UI refresh (CSS only) ===== */
+  body { background:#f5f6f3; color:#16202e; -webkit-font-smoothing:antialiased; }
+  h1 { color:#0f2a43; font-size:26px; letter-spacing:.01em; }
+  .sub { color:#667085; }
+  a.card { border:1px solid #e4e7eb; border-left:1px solid #e4e7eb; border-radius:18px; padding:22px; box-shadow:0 1px 2px rgba(16,32,46,.04), 0 8px 24px rgba(16,32,46,.05); position:relative; transition:transform .15s, box-shadow .15s; }
+  a.card::before { content:''; position:absolute; left:22px; top:0; width:44px; height:3px; border-radius:0 0 3px 3px; background:#1f8a70; }
+  a.card:hover { transform:translateY(-2px); box-shadow:0 2px 4px rgba(16,32,46,.05), 0 12px 30px rgba(16,32,46,.09); }
+  a.card:active { background:#f6f9f8; }
+  .card h2 { color:#0f2a43; margin-top:6px; }
+  .card p { color:#667085; }
+  .go { display:inline-block; padding:7px 14px; border-radius:999px; background:#0f2a43; color:#fff; font-size:13px; font-weight:600; }
 </style>
 </head>
 <body>
