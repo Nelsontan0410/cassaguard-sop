@@ -89,6 +89,20 @@
   #pdfRoot .foot { margin-top:16px; padding-top:6px; border-top:1px solid #bbb; font-size:10.5px; color:#555; text-align:center; }
   #pdfRoot .tag-ok { color:#1b7f3b; font-weight:600; } #pdfRoot .tag-fu { color:#b3261e; font-weight:600; }
   #pdfRoot .avoid { break-inside:avoid; }
+  .badge { margin:8px 0 4px; padding:8px 10px; border-radius:8px; font-size:14px; font-weight:600; background:#eef1f6; color:var(--quiet); }
+  .badge.due { background:#fde8e6; color:var(--bad); }
+  .badge.soon { background:#fff3d6; color:#8a5a00; }
+  .badge.ok { background:#e3f4e8; color:var(--ok); }
+  .dueSum { margin-top:8px; padding:10px 12px; border-radius:8px; background:#eef1f6; font-size:14px; }
+  .dueSum:empty { display:none; }
+  .dueSum.big { font-size:16px; font-weight:600; }
+  .dueSum.hot { background:#fde8e6; color:var(--bad); }
+  .pgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .pgrid.one { grid-template-columns:1fr; }
+  .pitem { position:relative; aspect-ratio:16/9; background:#111; border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .pitem img { width:100%; height:100%; object-fit:contain; }
+  .pitem .x { position:absolute; top:4px; right:4px; width:32px; height:32px; padding:0; border-radius:50%; background:rgba(0,0,0,.65); color:#fff; border:none; font-size:18px; line-height:1; }
+  .addbtn { display:block; margin-top:8px; text-align:center; padding:10px; border:2px dashed #9aa6bb; border-radius:8px; color:var(--accent); cursor:pointer; font-size:14px; }
   @media print {
     body { background:#fff; }
     .noprint { display:none !important; }
@@ -107,21 +121,6 @@
     <button id="b-both" class="on" onclick="setLang('both')">中文 + English</button>
     <button id="b-zh" onclick="setLang('zh')">中文</button>
     <button id="b-en" onclick="setLang('en')">English</button>
-  </div>
-</div>
-
-<!-- 抬头 -->
-<div class="card">
-  <h2>报告抬头 Letterhead</h2>
-  <p class="sub" style="margin-top:8px">只需填一次，会自动保存，“新一份报告·清空”不会清掉。Fill in once. It is saved and is not cleared by “New report / Reset”.</p>
-  <div class="lh">
-    <label class="logo" id="logoBox">公司标志<br>Logo<br>点击添加 tap to add<input id="logoIn" type="file" accept="image/*"></label>
-    <div class="grid one" style="margin-top:0">
-      <label class="f">公司名称 Company<input type="text" data-f="l-name" data-keep="1" value="Bentz Jaz Singapore Pte Ltd"></label>
-      <label class="f">地址 Address<input type="text" data-f="l-addr" data-keep="1"></label>
-      <label class="f">电话 Tel<input type="text" data-f="l-tel" data-keep="1"></label>
-      <label class="f">邮箱 Email<input type="text" data-f="l-mail" data-keep="1"></label>
-    </div>
   </div>
 </div>
 
@@ -170,6 +169,7 @@
     <label class="tick"><input type="checkbox" data-c="t-7"><span><span class="zh">生料带、切管器、扳手</span><span class="en">PTFE tape, tube cutter, spanner</span></span></label>
     <label class="tick"><input type="checkbox" data-c="t-8"><span><span class="zh">压力表</span><span class="en">Pressure gauge</span></span></label>
     <label class="tick"><input type="checkbox" data-c="t-9"><span><span class="zh">扎带、备用管件</span><span class="en">Cable ties, spare fittings</span></span></label>
+    <div class="dueSum"></div>
     <div class="slot" data-img="IMG-01" data-title="工具备件样图 · Tools and spares sample" data-internal="1"></div>
   </div></div>
 
@@ -198,121 +198,75 @@
   </div></div>
 </div>
 
-<!-- 三、检查 -->
+<!-- 三、保养与检查 -->
 <div class="card">
-  <h2>三、检查 Inspection</h2>
-
-  <div class="step"><div class="no">1</div><div class="body">
-    <span class="zh">读数：压力、累计运行时间、保养计时、报警历史。</span>
-    <span class="en">Readings: pressure, cumulative run time, maintenance timer, alarm history.</span>
-    <div class="grid">
-      <label class="f">压力 Pressure<input type="text" data-f="r-press"></label>
-      <label class="f">累计运行时间 Run time (min)<input type="text" data-f="r-hours"></label>
-      <label class="f">保养计时 Maintenance timer<input type="text" data-f="r-mtimer"></label>
-      <label class="f">报警历史 Alarm history
-        <select data-f="r-alarm"><option value="">--</option><option value="none">无报警 None</option><option value="yes">有报警 Alarms present</option></select></label>
-      <label class="f" style="grid-column:1/-1">报警说明 Alarm note<input type="text" data-f="r-alarmnote"></label>
-    </div>
-    <div class="slot" data-img="IMG-03" data-title="触屏读数 · Touchscreen readings"></div>
+  <h2>三、保养与检查 Maintenance &amp; Inspection</h2>
+<div class="step"><div class="no">1</div><div class="body">
+    <span class="zh">读数：压力、累计运行时间、保养计时、报警历史。所有读数和报警都拍照记录（最多 5 张）。</span>
+    <span class="en">Readings: pressure, run time, maintenance timer, alarm history. Photograph all readings and alarms (up to 5 photos).</span>
+    <div class="grid"><label class="f">压力 Pressure<input type="text" data-f="r-press"></label><label class="f">累计运行时间 Run time (min)<input type="text" data-f="r-hours"></label><label class="f">保养计时 Maintenance timer<input type="text" data-f="r-mtimer"></label><label class="f">报警历史 Alarm history<select data-f="r-alarm"><option value="">--</option><option value="none">无报警 None</option><option value="yes">有报警 Alarms present</option></select></label></div>
+    <div class="slot" data-img="IMG-03" data-max="5" data-title="触屏读数和报警 · Touchscreen readings and alarms"></div>
   </div></div>
-
-  <div class="step"><div class="no">2</div><div class="body">
+<div class="step"><div class="no">2</div><div class="body">
     <span class="zh">检查清水箱、药剂箱液位。</span>
     <span class="en">Check the clean-water tank and solution tank levels.</span>
     <div class="row"><div class="t"></div><select data-f="i-tank"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-tank-n" placeholder="备注 Note"></div>
   </div></div>
-
-  <div class="step"><div class="no">3</div><div class="body">
-    <span class="zh">沿管路走一圈，检查有无漏水、松脱。</span>
-    <span class="en">Walk the pipeline and check for leaks and loose fittings.</span>
-    <div class="row"><div class="t"></div><select data-f="i-pipe"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-pipe-n" placeholder="备注 Note"></div>
-  </div></div>
-
-  <div class="step"><div class="no">4</div><div class="body">
-    <span class="zh">逐个检查喷嘴，看有无堵塞。</span>
-    <span class="en">Check every nozzle for blockage.</span>
-    <div class="row"><div class="t"></div><select data-f="i-noz"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-noz-n" placeholder="备注 Note"></div>
-  </div></div>
-
-  <div class="step"><div class="no">5</div><div class="body">
-    <span class="zh">检查机柜内部：渗漏、漏油、油位、电线。</span>
-    <span class="en">Inspect the cabinet interior: leaks, oil seepage, oil level, wiring.</span>
+<div class="step"><div class="no">3</div><div class="body">
+    <span class="zh">检查机柜内部：渗漏、漏油、油位、电线。有异常才拍照记录（最多 5 张）。</span>
+    <span class="en">Inspect the cabinet interior: leaks, oil seepage, oil level, wiring. Photograph only if abnormal (up to 5 photos).</span>
     <div class="row"><div class="t"></div><select data-f="i-cab"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-cab-n" placeholder="备注 Note"></div>
-    <div class="slot" data-img="IMG-04" data-title="机柜内部 · Cabinet interior"></div>
+    <div class="slot" data-img="IMG-04" data-max="5" data-optional="1" data-title="机柜异常（有才拍） · Cabinet abnormality (only if any)"></div>
   </div></div>
-
-  <div class="step"><div class="no">6</div><div class="body">
+<div class="step"><div class="no">4</div><div class="body">
     <span class="zh">确认 App 显示机器在线。</span>
     <span class="en">Confirm the app shows the machine online.</span>
     <div class="row"><div class="t"></div><select data-f="i-app"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-app-n" placeholder="备注 Note"></div>
   </div></div>
-</div>
-
-<!-- 四、保养 -->
-<div class="card">
-  <h2>四、保养 Maintenance</h2>
-
-  <div class="step"><div class="no">1</div><div class="body">
-    <span class="zh">清洗并除垢喷嘴：用白醋浸泡，密封圈不能泡，不能用尖针通孔。</span>
-    <span class="en">Clean and descale the nozzles: soak in white vinegar, keep seals out of the vinegar, and never use a sharp pin to clear the orifice.</span>
-    <label class="tick"><input type="checkbox" data-c="m-clean"><span><span class="zh">已完成 Done</span></span></label>
+<div class="step"><div class="no">5</div><div class="body">
+    <span class="zh">更换周期零件。系统按上次更换日期算出本次要换什么，按下面的提示执行，换完打勾。</span>
+    <span class="en">Replace scheduled parts. The page works out what is due from the last replacement date. Follow the prompts, tick when done.</span>
+    <div class="dueSum big"></div>
+    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b><div class="badge" id="st-filter"></div><label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-filter-last"></label><div class="due" id="due-filter"></div></div>
+    <div class="part"><b>喷嘴（整套） Nozzles (full set) · 每半年 every 6 months</b><div class="badge" id="st-nozzle"></div><label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-nozzle-last"></label><div class="due" id="due-nozzle"></div></div>
+    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b><div class="badge" id="st-oil"></div><label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label><label class="f">上次更换日期 Last replaced<input type="date" data-f="p-oil-last"></label><div class="due" id="due-oil"></div></div>
   </div></div>
-
-  <div class="step"><div class="no">2</div><div class="body">
+<div class="step"><div class="no">6</div><div class="body">
     <span class="zh">补充药剂，记录本次填充次数。</span>
     <span class="en">Top up the chemical and record the number of refills this visit.</span>
     <div class="grid"><label class="f">填充次数 Number of refills<input type="number" min="0" data-f="m-refill"></label></div>
   </div></div>
-
-  <div class="step"><div class="no">3</div><div class="body">
-    <span class="zh">按周期更换零件，记录日期。没有更换的，填上次更换日期，系统会算出下次到期。</span>
-    <span class="en">Replace parts on schedule and record the date. If not replaced this visit, enter the last replacement date and the next due date is calculated.</span>
-
-    <div class="part"><b>滤芯 Filter · 每 3 个月 every 3 months</b>
-      <label class="tick"><input type="checkbox" data-c="p-filter-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label>
-      <label class="f">上次更换日期 Last replaced<input type="date" data-f="p-filter-last"></label>
-      <div class="due" id="due-filter"></div></div>
-
-    <div class="part"><b>喷嘴 Nozzles · 每半年 every 6 months</b>
-      <label class="tick"><input type="checkbox" data-c="p-nozzle-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label>
-      <label class="f">上次更换日期 Last replaced<input type="date" data-f="p-nozzle-last"></label>
-      <div class="due" id="due-nozzle"></div></div>
-
-    <div class="part"><b>泵油 Pump oil · 每 1 年 every 1 year</b>
-      <label class="tick"><input type="checkbox" data-c="p-oil-rep"><span><span class="zh">本次已更换</span><span class="en">Replaced this visit</span></span></label>
-      <label class="f">上次更换日期 Last replaced<input type="date" data-f="p-oil-last"></label>
-      <div class="due" id="due-oil"></div></div>
+<div class="step"><div class="no">7</div><div class="body">
+    <span class="zh">两次整套更换之间，个别喷嘴有问题的，单独清洗或更换，记录在这里。其他更换的零件也记在这里。</span>
+    <span class="en">Between full nozzle replacements, clean or replace individual problem nozzles and record them here. Record any other parts replaced too.</span>
+    <div class="grid one"><label class="f">个别喷嘴处理 Individual nozzle work<input type="text" data-f="m-noznote"></label><label class="f">其他更换零件 Other parts replaced<input type="text" data-f="m-other"></label></div>
   </div></div>
-
-  <div class="step"><div class="no">4</div><div class="body">
-    <span class="zh">记录其他更换的零件。</span>
-    <span class="en">Record any other parts replaced.</span>
-    <div class="grid one"><label class="f">其他零件 Other parts<input type="text" data-f="m-other"></label></div>
-  </div></div>
-</div>
-
-<!-- 五、试喷 -->
-<div class="card">
-  <h2>五、试喷 Test Spray</h2>
-  <div class="step"><div class="no">1</div><div class="body">
+<div class="step"><div class="no">8</div><div class="body">
     <span class="zh">通知客户负责人后再试喷。</span>
     <span class="en">Test spray only after informing the customer's contact.</span>
     <label class="tick"><input type="checkbox" data-c="s-notified"><span><span class="zh">已通知 Informed</span></span></label>
   </div></div>
-  <div class="step"><div class="no">2</div><div class="body">
-    <span class="zh">看喷雾是否均匀、有无漏水。</span>
-    <span class="en">Check that the mist is even and there are no leaks.</span>
-    <div class="grid">
-      <label class="f">喷雾 Mist<select data-f="s-even"><option value="">--</option><option value="ok">均匀 Even</option><option value="fu">需跟进 Follow-up</option></select></label>
-      <label class="f">漏水 Leaks<select data-f="s-leak"><option value="">--</option><option value="ok">无漏水 None</option><option value="fu">有漏水 Leak found</option></select></label>
-    </div>
+<div class="step"><div class="no">9</div><div class="body">
+    <span class="zh">试喷中和试喷后，沿管路走一圈，检查有无漏水、松脱。</span>
+    <span class="en">During and after the test spray, walk the pipeline and check for leaks and loose fittings.</span>
+    <div class="row"><div class="t"></div><select data-f="i-pipe"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-pipe-n" placeholder="备注 Note"></div>
+  </div></div>
+<div class="step"><div class="no">10</div><div class="body">
+    <span class="zh">试喷时逐个检查喷嘴，看有无堵塞。</span>
+    <span class="en">During the test spray, check every nozzle for blockage.</span>
+    <div class="row"><div class="t"></div><select data-f="i-noz"><option value="">--</option><option value="ok">正常 OK</option><option value="fu">需跟进 Follow-up</option><option value="na">不适用 N/A</option></select><input class="note" type="text" data-f="i-noz-n" placeholder="备注 Note"></div>
+  </div></div>
+<div class="step"><div class="no">11</div><div class="body">
+    <span class="zh">看喷雾是否均匀、有无漏水，拍照。</span>
+    <span class="en">Check that the mist is even and there are no leaks. Take a photo.</span>
+    <div class="grid"><label class="f">喷雾 Mist<select data-f="s-even"><option value="">--</option><option value="ok">均匀 Even</option><option value="fu">需跟进 Follow-up</option></select></label><label class="f">漏水 Leaks<select data-f="s-leak"><option value="">--</option><option value="ok">无漏水 None</option><option value="fu">有漏水 Leak found</option></select></label></div>
     <div class="slot" data-img="IMG-05" data-title="试喷 · Test spray"></div>
   </div></div>
 </div>
 
 <!-- 六、收尾 -->
 <div class="card">
-  <h2>六、收尾 Wrap-up</h2>
+  <h2>四、收尾 Wrap-up</h2>
   <div class="step"><div class="no">1</div><div class="body">
     <span class="zh">记录发现的问题和建议。</span>
     <span class="en">Record any issues found and recommendations.</span>
@@ -399,14 +353,43 @@ var SAMPLES = {};
     var base = rep ? svc : last;
     return { rep: rep, last: last, base: base, due: base ? addMonths(base, p.months) : '' };
   }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function updateDue() {
+    var svc = val('f-date') || today(), due = [], nores = [];
     PARTS.forEach(function (p) {
-      var i = partInfo(p), el = $('#due-' + p.key);
-      el.textContent = i.due ? '下次到期 Next due：' + i.due : (i.rep ? '请先填写服务日期 Enter the service date first' : '');
+      var i = partInfo(p), el = $('#due-' + p.key), bd = $('#st-' + p.key), last = i.last, nd = last ? addMonths(last, p.months) : '';
+      el.textContent = i.due ? '下次到期 Next due：' + i.due : '';
+      var cls = '', msg = '';
+      if (i.rep) { cls = 'ok'; msg = '已更换 Replaced ✓'; }
+      else if (!last) { msg = '没有上次更换记录：请填写上次更换日期 · No record: enter the last replacement date'; nores.push(p.zh); }
+      else if (svc >= nd) { cls = 'due'; msg = '⚠ 本次必须更换 · REPLACE THIS VISIT（到期 due ' + nd + '）'; due.push(p.zh); }
+      else if (svc >= addMonths(nd, -1)) { cls = 'soon'; msg = '下个月到期，请备好备件 · Due next month, bring a spare（' + nd + '）'; }
+      else { cls = 'ok'; msg = '未到期 · Not due（到期 due ' + nd + '）'; }
+      bd.className = 'badge ' + cls; bd.textContent = msg;
     });
+    var t = '';
+    if (due.length) t = '本次需要更换 Replace this visit：' + due.join('、');
+    else if (nores.length) t = '请先填写上次更换日期：' + nores.join('、') + ' · Enter last replacement dates first';
+    else t = '本次没有周期零件到期 · No scheduled part is due this visit';
+    $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
     var mid = val('f-mid'), d = val('f-date');
     $('#rnoHint').textContent = (mid && d) ? '报告编号 Report No.：' + reportNo() + '　文件名 File：' + fileName() : '';
   }
+  function histKey() { return 'hist-' + val('f-mid').trim().toUpperCase(); }
+  function loadHist() {
+    if (!val('f-mid').trim()) return;
+    idbGet(histKey()).then(function (h) {
+      if (!h) return;
+      PARTS.forEach(function (p) { var e = $('[data-f="p-' + p.key + '-last"]'); if (e && !e.value && h[p.key]) e.value = h[p.key]; });
+      updateDue(); save();
+    }).catch(function () {});
+  }
+  function saveHist() {
+    if (!val('f-mid').trim()) return;
+    var h = {}; PARTS.forEach(function (p) { var i = partInfo(p); if (i.base) h[p.key] = i.base; });
+    idbSet(histKey(), h).catch(function () {});
+  }
+  document.addEventListener('change', function (e) { if (e.target && e.target.getAttribute && e.target.getAttribute('data-f') === 'f-mid') loadHist(); });
   function dstr(d) { return d ? d.replace(/-/g, '') : ''; }
   function reportNo() { return 'SR-' + safeName(val('f-mid')) + '-' + dstr(val('f-date')); }
   function fileName() { return safeName(val('f-mid')) + '_' + val('f-date') + '.pdf'; }
@@ -428,47 +411,37 @@ var SAMPLES = {};
     r.readAsDataURL(file);
   }
   function buildSlot(el) {
-    var st = { id: el.getAttribute('data-img'), title: el.getAttribute('data-title'), internal: !!el.getAttribute('data-internal'), mode: 'sample', mine: null, el: el };
+    var st = { id: el.getAttribute('data-img'), title: el.getAttribute('data-title'), internal: !!el.getAttribute('data-internal'), optional: !!el.getAttribute('data-optional'), max: +(el.getAttribute('data-max') || 1), mode: 'sample', photos: [], el: el };
     slots[st.id] = st; render(st);
   }
   function render(st) {
-    var showing = st.mode === 'sample' ? SAMPLES[st.id] : st.mine, frame;
-    if (showing) frame = '<div class="frame has"><img alt="' + st.id + '" src="' + showing + '"></div>';
-    else if (st.mode === 'sample') frame = '<div class="frame"><b>' + st.id + '</b>' + esc(st.title) + '<br>样图待添加 · Sample not added yet<br>横向 landscape 16:9</div>';
-    else frame = '<label class="frame click"><b>' + st.id + '</b>' + esc(st.title) + '<br>点击添加你的照片 · Click to add your photo<input type="file" accept="image/*" hidden></label>';
+    var n = st.photos.length, body = '';
+    if (st.mode === 'sample') {
+      body = SAMPLES[st.id] ? '<div class="frame has"><img alt="' + st.id + '" src="' + SAMPLES[st.id] + '"></div>'
+        : '<div class="frame"><b>' + st.id + '</b>' + esc(st.title) + '<br>样图待添加 · Sample not added yet<br>横向 landscape 16:9</div>';
+    } else {
+      if (n) body += '<div class="pgrid' + (st.max > 1 ? '' : ' one') + '">' + st.photos.map(function (u, i) { return '<div class="pitem"><img alt="" src="' + u + '"><button type="button" class="x noprint" data-rm="' + i + '">×</button></div>'; }).join('') + '</div>';
+      var inp = '<input type="file" accept="image/*" hidden' + (st.max - n > 1 ? ' multiple' : '') + '>';
+      if (!n) body += '<label class="frame click"><b>' + st.id + '</b>' + esc(st.title) + '<br>点击添加你的照片 · Click to add your photo' + (st.max > 1 ? '<br>最多 ' + st.max + ' 张 · up to ' + st.max : '') + inp + '</label>';
+      else if (n < st.max) body += '<label class="addbtn noprint">＋ 添加照片 Add photo (' + n + '/' + st.max + ')' + inp + '</label>';
+    }
     st.el.innerHTML = '<div class="tabs noprint">' +
       '<button type="button" data-a="sample" class="' + (st.mode === 'sample' ? 'on' : '') + '">样图 Sample</button>' +
-      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">我的照片 My photo' + (st.mine ? ' ✓' : '') + '</button>' +
-      (st.mode === 'mine' && st.mine ? '<label class="btn">更换 Change<input type="file" accept="image/*" hidden></label><button type="button" data-a="remove">移除 Remove</button>' : '') +
-      '</div>' + frame;
-    $$('.tabs button', st.el).forEach(function (b) {
-      b.onclick = function () {
-        var a = b.getAttribute('data-a');
-        if (a === 'sample') { st.mode = 'sample'; render(st); }
-        else if (a === 'mine') { st.mode = 'mine'; render(st); }
-        else if (a === 'remove') { st.mine = null; render(st); }
-      };
-    });
+      '<button type="button" data-a="mine" class="' + (st.mode === 'mine' ? 'on' : '') + '">我的照片 My photo' + (n ? (st.max > 1 ? ' (' + n + '/' + st.max + ')' : ' ✓') : '') + '</button></div>' + body;
+    $$('.tabs button', st.el).forEach(function (b) { b.onclick = function () { st.mode = b.getAttribute('data-a'); render(st); }; });
+    $$('.pitem .x', st.el).forEach(function (b) { b.onclick = function () { st.photos.splice(+b.getAttribute('data-rm'), 1); render(st); }; });
     $$('input[type=file]', st.el).forEach(function (inp) {
       inp.addEventListener('change', function () {
-        if (!inp.files[0]) return;
-        shrink(inp.files[0], function (url) { st.mine = url; st.mode = 'mine'; render(st); });
+        var files = Array.prototype.slice.call(inp.files).slice(0, st.max - st.photos.length), left = files.length;
+        if (!left) return;
+        files.forEach(function (f) {
+          shrink(f, function (url) { st.photos.push(url); if (--left === 0) { st.mode = 'mine'; render(st); } });
+        });
       });
     });
     save();
   }
   $$('.slot[data-img]').forEach(buildSlot);
-
-  /* ---------- logo ---------- */
-  function renderLogo() {
-    var box = $('#logoBox');
-    box.innerHTML = logo ? '<img alt="logo" src="' + logo + '"><input id="logoIn" type="file" accept="image/*">' : '公司标志<br>Logo<br>点击添加 tap to add<input id="logoIn" type="file" accept="image/*">';
-    $('#logoIn').addEventListener('change', function () {
-      var f = this.files[0]; if (!f) return;
-      shrink(f, function (u) { logo = u; renderLogo(); save(); }, 400, 0.9);
-    });
-  }
-  renderLogo();
 
   /* ---------- signature ---------- */
   var cv = $('#sig'), ctx = cv.getContext('2d'), drawing = false;
@@ -499,7 +472,7 @@ var SAMPLES = {};
     var f = {}, c = {}, ph = {};
     $$('[data-f]').forEach(function (e) { f[e.getAttribute('data-f')] = e.value; });
     $$('[data-c]').forEach(function (e) { c[e.getAttribute('data-c')] = e.checked; });
-    Object.keys(slots).forEach(function (id) { if (slots[id].mine) ph[id] = slots[id].mine; });
+    Object.keys(slots).forEach(function (id) { if (slots[id].photos.length) ph[id] = slots[id].photos; });
     return { f: f, c: c, photos: ph, sig: sigData(), logo: logo };
   }
   function save() { if (!ready) return; clearTimeout(timer); timer = setTimeout(function () { idbSet('draft-sr', collect()).catch(function () {}); }, 400); }
@@ -510,16 +483,15 @@ var SAMPLES = {};
     if (!d) return;
     $$('[data-f]').forEach(function (e) { var k = e.getAttribute('data-f'); if (d.f && d.f[k] != null && d.f[k] !== '') e.value = d.f[k]; });
     $$('[data-c]').forEach(function (e) { var k = e.getAttribute('data-c'); if (d.c && d.c[k]) e.checked = true; });
-    Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { slots[id].mine = d.photos[id]; slots[id].mode = 'mine'; render(slots[id]); } });
-    if (d.logo) { logo = d.logo; renderLogo(); }
+    Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { var v = d.photos[id]; slots[id].photos = Array.isArray(v) ? v : [v]; slots[id].mode = 'mine'; render(slots[id]); } });
     if (d.sig) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0, cv.clientWidth, cv.clientHeight); sig.has = true; }; im.src = d.sig; }
   }).catch(function () {}).then(function () { ready = true; updateDue(); });
 
   window.resetAll = function () {
-    if (!confirm('清空这份报告的所有内容（抬头和标志保留），开始下一份？\nClear everything in this report (letterhead and logo are kept) and start the next one?')) return;
+    if (!confirm('清空这份报告的所有内容，开始下一份？\nClear everything in this report and start the next one?')) return;
     $$('[data-f]').forEach(function (e) { if (!e.getAttribute('data-keep')) e.value = ''; });
     $$('[data-c]').forEach(function (e) { e.checked = false; });
-    Object.keys(slots).forEach(function (id) { slots[id].mine = null; slots[id].mode = 'sample'; render(slots[id]); });
+    Object.keys(slots).forEach(function (id) { slots[id].photos = []; slots[id].mode = 'sample'; render(slots[id]); });
     window.clearSig(); updateDue(); status(''); $('#shareBox').innerHTML = ''; save();
   };
 
@@ -530,7 +502,7 @@ var SAMPLES = {};
 
   function buildReport() {
     var h = '';
-    h += '<div class="lhead">' + (logo ? '<img src="' + logo + '">' : '') + '<div><div class="co">' + esc(val('l-name')) + '</div><div class="ct">' +
+    h += '<div class="lhead"><div><div class="co">Bentz Jaz Singapore Pte Ltd</div></div></div>';
       [val('l-addr'), val('l-tel') ? 'Tel: ' + val('l-tel') : '', val('l-mail') ? 'Email: ' + val('l-mail') : ''].filter(Boolean).map(esc).join(' · ') + '</div></div></div>';
     h += '<h1 class="rt">服务报告 SERVICE REPORT</h1><div class="rno">报告编号 Report No.：' + esc(val('f-mid') && val('f-date') ? reportNo() : '-') + '</div>';
 
@@ -542,16 +514,12 @@ var SAMPLES = {};
 
     h += '<h2 class="sh">读数 Readings</h2><table>' +
       tr('压力 Pressure', esc(val('r-press'))) + tr('累计运行时间 Run time (min)', esc(val('r-hours'))) + tr('保养计时 Maintenance timer', esc(val('r-mtimer'))) +
-      tr('报警历史 Alarm history', (val('r-alarm') === 'none' ? '无报警 None' : val('r-alarm') === 'yes' ? '有报警 Alarms present' : '-') + (val('r-alarmnote') ? '：' + esc(val('r-alarmnote')) : '')) + '</table>';
+      tr('报警历史 Alarm history', val('r-alarm') === 'none' ? '无报警 None' : val('r-alarm') === 'yes' ? '有报警 Alarms present（见照片 see photos）' : '-') + '</table>';
 
-    h += '<h2 class="sh">检查结果 Inspection</h2><table>' +
-      [['水箱液位 Tank levels', 'i-tank'], ['管路 Pipeline', 'i-pipe'], ['喷嘴 Nozzles', 'i-noz'], ['机柜内部 Cabinet interior', 'i-cab'], ['App 在线 App online', 'i-app']].map(function (r) {
+    h += '<h2 class="sh">保养与检查 Maintenance and Inspection</h2><table>' +
+      [['水箱液位 Tank levels', 'i-tank'], ['机柜内部 Cabinet interior', 'i-cab'], ['App 在线 App online', 'i-app']].map(function (r) {
         return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
-      }).join('') + '</table>';
-
-    h += '<h2 class="sh">保养记录 Maintenance</h2><table>' +
-      tr('喷嘴清洗除垢 Nozzles cleaned and descaled', chk('m-clean') ? '已完成 Done' : '-') +
-      tr('药剂填充次数 Chemical refills', esc(val('m-refill'))) + tr('其他更换零件 Other parts replaced', esc(val('m-other'))) + '</table>';
+      }).join('') + tr('药剂填充次数 Chemical refills', esc(val('m-refill'))) + '</table>';
 
     h += '<table class="avoid" style="margin-top:6px"><tr><th style="width:26%">周期零件 Scheduled part</th><th style="width:22%">周期 Interval</th><th style="width:26%">本次 This visit</th><th>下次到期 Next due</th></tr>' +
       PARTS.map(function (p) {
@@ -559,16 +527,21 @@ var SAMPLES = {};
         return '<tr><td>' + p.zh + ' ' + p.en + '</td><td>' + p.label + '</td><td>' + (i.rep ? '已更换 Replaced' : (i.last ? '上次 Last：' + esc(i.last) : '-')) + '</td><td>' + (i.due || '-') + '</td></tr>';
       }).join('') + '</table>';
 
-    h += '<h2 class="sh">试喷 Test Spray</h2><table>' +
+    h += '<table style="margin-top:6px">' + tr('个别喷嘴处理 Individual nozzle work', esc(val('m-noznote'))) + tr('其他更换零件 Other parts replaced', esc(val('m-other'))) + '</table>';
+
+    h += '<h2 class="sh">试喷与检查 Test Spray and Checks</h2><table>' +
       tr('已通知客户 Customer informed', chk('s-notified') ? '是 Yes' : '-') +
+      [['管路 Pipeline', 'i-pipe'], ['喷嘴 Nozzles', 'i-noz']].map(function (r) {
+        return tr(r[0], res(val(r[1])) + (val(r[1] + '-n') ? '　' + esc(val(r[1] + '-n')) : ''));
+      }).join('') +
       tr('喷雾 Mist', val('s-even') === 'ok' ? '<span class="tag-ok">均匀 Even</span>' : val('s-even') === 'fu' ? '<span class="tag-fu">需跟进 Follow-up</span>' : '-') +
       tr('漏水 Leaks', val('s-leak') === 'ok' ? '<span class="tag-ok">无漏水 None</span>' : val('s-leak') === 'fu' ? '<span class="tag-fu">有漏水 Leak found</span>' : '-') + '</table>';
 
     h += '<h2 class="sh">问题和建议 Issues and Recommendations</h2><table>' + tr('', esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
 
-    var ph = Object.keys(slots).filter(function (id) { return slots[id].mine && !slots[id].internal; });
+    var ph = []; Object.keys(slots).forEach(function (id) { if (!slots[id].internal) slots[id].photos.forEach(function (u, i) { ph.push({ u: u, c: id + (slots[id].photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + slots[id].title }); }); });
     if (ph.length) {
-      h += '<h2 class="sh">照片 Photos</h2><div class="ph">' + ph.map(function (id) { return '<div><img src="' + slots[id].mine + '"><span>' + id + ' · ' + esc(slots[id].title) + '</span></div>'; }).join('') + '</div>';
+      h += '<h2 class="sh">照片 Photos</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
     }
 
     h += '<h2 class="sh avoid">确认 Acknowledgement</h2><table class="avoid">' +
@@ -576,7 +549,7 @@ var SAMPLES = {};
       '<tr><th>客户签名 Customer signature</th><td class="sig">' + (sigData() ? '<img src="' + sigData() + '">' : '-') + '</td></tr>' +
       tr('客户姓名 Customer name', esc(val('w-custname'))) + tr('日期 Date', esc(val('w-custdate'))) + '</table>';
 
-    h += '<div class="foot">' + esc(val('l-name')) + (val('l-tel') ? ' · ' + esc(val('l-tel')) : '') + (val('l-mail') ? ' · ' + esc(val('l-mail')) : '') + '</div>';
+    h += '<div class="foot">Bentz Jaz Singapore Pte Ltd</div>';
     return h;
   }
 
@@ -598,6 +571,7 @@ var SAMPLES = {};
     });
   }
   function makePdf() {
+    saveHist();
     var root = $('#pdfRoot'); root.innerHTML = buildReport(); root.style.cssText = '';
     var opt = { margin: [10, 10, 12, 10], image: { type: 'jpeg', quality: 0.92 },
       html2canvas: { scale: 1.5, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 720 },
@@ -627,7 +601,7 @@ var SAMPLES = {};
     if (!sigData()) warn.push('客户签名 Customer signature');
     if (!val('w-custname').trim()) warn.push('客户姓名 Customer name');
     if (!val('f-cust').trim()) warn.push('客户名称 Customer');
-    var missing = Object.keys(slots).filter(function (id) { return !slots[id].mine && !slots[id].internal; });
+    var missing = Object.keys(slots).filter(function (id) { return !slots[id].photos.length && !slots[id].internal && !slots[id].optional; });
     if (missing.length) warn.push('照片 Photos: ' + missing.join(', '));
     if (warn.length && !confirm('以下内容还没有填写：\n' + warn.join('\n') + '\n\n仍然保存 PDF？\nThe following are missing:\n' + warn.join('\n') + '\n\nSave the PDF anyway?')) return;
 
