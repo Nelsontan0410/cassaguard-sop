@@ -112,13 +112,6 @@
     <button id="b-en" onclick="setLang('en')">English</button>
     <button onclick="printSop()">打印 Print</button>
   </div>
-  <div class="bar noprint">
-    <button id="b-folder" onclick="chooseFolder()">1. 选择保存文件夹 Choose folder</button>
-    <button id="b-save" class="primary" onclick="savePdf()">2. 保存为 PDF Save as PDF</button>
-    <button onclick="resetAll()">新机器 · 清空 New machine / Reset</button>
-  </div>
-  <div id="status" class="noprint"></div>
-  <div id="shareBox" class="bar noprint"></div>
 </header>
 
 <!-- 一、收货 -->
@@ -316,6 +309,19 @@
       <tr><th>复核人 Checked by</th><td id="p-chk"></td><th>签名 Signature</th><td></td></tr>
     </table>
   </div>
+</section>
+
+<!-- 保存 -->
+<section class="stage noprint" id="savebox">
+  <h2>保存 Save</h2>
+  <p style="font-size:14px;color:var(--quiet);margin:10px 0 0">先在页面最上方填好机器编号。 Enter the Machine ID at the top first.</p>
+  <div class="bar noprint">
+    <button id="b-folder" onclick="chooseFolder()">1. 选择保存文件夹 Choose folder</button>
+    <button id="b-save" class="primary" onclick="savePdf()">2. 保存为 PDF Save as PDF</button>
+    <button onclick="resetAll()">新机器 · 清空 New machine / Reset</button>
+  </div>
+  <div id="status" class="noprint"></div>
+  <div id="shareBox" class="bar noprint"></div>
 </section>
 
 </div>
