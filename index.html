@@ -105,6 +105,7 @@
   <div class="machine noprint">
     <label for="f-mid">机器编号 Machine ID（PDF 文件名用这个 · used as the PDF file name）</label>
     <input id="f-mid" placeholder="例如 QW-WS-11857" oninput="sync()">
+    <div style="font-size:12px;color:var(--quiet);margin-top:6px">机器编号和照片会自动保存在这个浏览器里，刷新不会丢。点页面最下面的“新机器·清空”才会清掉。<br>Machine ID and photos are auto-saved in this browser and survive a refresh. Only “New machine / Reset” at the bottom clears them.</div>
   </div>
 
   <div class="bar noprint">
@@ -355,6 +356,7 @@ var SAMPLES = {};
     for (var k in FIELDS) document.getElementById('p-' + k).textContent = document.getElementById(FIELDS[k]).value;
     var mid = document.getElementById('f-mid').value;
     document.getElementById('mp').innerHTML = mid ? '机器编号 Machine ID：<b>' + esc(mid) + '</b>' : '';
+    if (window.scheduleSave) window.scheduleSave();
   };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -407,6 +409,7 @@ var SAMPLES = {};
         else if (a === 'remove') { st.mine = null; render(st); }
       };
     });
+    if (window.scheduleSave) window.scheduleSave();
     st.el.querySelectorAll('input[type=file]').forEach(function (inp) {
       inp.addEventListener('change', function () {
         if (!inp.files[0]) return;
@@ -538,6 +541,26 @@ var SAMPLES = {};
 
   if (hasFS) idbGet('dir').then(function (h) { if (h) status('当前保存文件夹 Save folder: ' + h.name); }).catch(function () {});
   else status('提示：这个浏览器不能直接选文件夹，PDF 会下载到“下载”文件夹。建议用电脑上的 Chrome 或 Edge。\nTip: this browser cannot pick a folder, so the PDF goes to Downloads. Use Chrome or Edge on a computer.');
+
+  /* ---------- draft: auto-save in this browser, restored on refresh ---------- */
+  var ready = false, saveTimer = null;
+  function collect() {
+    var f = {}; for (var k in FIELDS) f[k] = document.getElementById(FIELDS[k]).value;
+    var ph = {}; Object.keys(slots).forEach(function (id) { if (slots[id].mine) ph[id] = slots[id].mine; });
+    return { f: f, photos: ph };
+  }
+  window.scheduleSave = function () {
+    if (!ready) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { idbSet('draft', collect()).catch(function () {}); }, 400);
+  };
+  idbGet('draft').then(function (d) {
+    if (!d) return;
+    for (var k in FIELDS) if (d.f && d.f[k]) document.getElementById(FIELDS[k]).value = d.f[k];
+    Object.keys(d.photos || {}).forEach(function (id) {
+      if (slots[id]) { slots[id].mine = d.photos[id]; slots[id].mode = 'mine'; render(slots[id]); }
+    });
+  }).catch(function () {}).then(function () { ready = true; sync(); });
 
   sync();
 })();
