@@ -81,8 +81,9 @@
   .rpt td, .rpt th { border:1px solid #bbb; padding:5px 8px; text-align:left; vertical-align:top; font-size:11.5px; }
   .rpt th { background:#f3f3f3; width:30%; font-weight:600; }
   .rpt table.grid4 th { width:18%; }
-  .rpt .ph { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
-  .rpt .ph div { break-inside:avoid; }
+  .rpt .ph { margin-top:6px; }
+  .rpt .prow { display:flex; gap:8px; margin-bottom:10px; padding-top:2px; break-inside:avoid; page-break-inside:avoid; }
+  .rpt .prow > div { flex:1 1 0; width:50%; min-width:0; }
   .rpt .ph img { width:100%; height:150px; object-fit:contain; background:#111; }
   .rpt .ph span { display:block; font-size:10.5px; color:#444; }
   .rpt .sig img { height:70px; max-width:100%; object-fit:contain; }
@@ -183,7 +184,7 @@
   .rpt td, .rpt th { border:none; border-bottom:1px solid #e4e7eb; padding:6px 8px; }
   .rpt th { background:none; color:#667085; font-weight:500; }
   .rpt tr:first-child th:not(:first-child) { border-bottom:1px solid #cfd5dc; }
-  .rpt .ph img { background:#f1f3f5; border:1px solid #e4e7eb; border-radius:4px; }
+  .rpt .ph img { background:#f1f3f5; border-radius:4px; }
   .rpt .tag-ok { color:#1f8a70; } .rpt .tag-fu { color:#c0392b; }
   .rpt .foot { border-top:1px solid #d5dae1; color:#667085; }
 </style>
@@ -794,7 +795,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       tr(B('备注', 'Remarks'), esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
 
     var ph = []; Object.keys(slots).forEach(function (id) { var st = slots[id]; if (st.machine && !st.internal) st.photos.forEach(function (u, i) { ph.push({ u: u, c: id + (st.photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + pick(st.title) }); }); });
-    if (ph.length) h += '<h2 class="sh">' + B('照片', 'Photos') + '</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
+    if (ph.length) h += '<h2 class="sh avoid">' + B('照片', 'Photos') + '</h2><div class="ph">' + (function () { var r = ''; for (var q = 0; q < ph.length; q += 2) { r += '<div class="prow">' + [ph[q], ph[q + 1]].map(function (x) { return x ? '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>' : '<div></div>'; }).join('') + '</div>'; } return r; })() + '</div>';
     return h + '</div>';
   }
 
@@ -840,7 +841,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     var opt = { margin: [10, 10, 12, 10], image: { type: 'jpeg', quality: 0.92 },
       html2canvas: { scale: 1.5, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 720 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'legacy'], before: '.mach.next', avoid: ['tr', '.ph div', '.avoid', '.lhead'] } };
+      pagebreak: { mode: ['css', 'legacy'], before: '.mach.next', avoid: ['tr', '.prow', '.avoid', '.lhead', 'h2.sh'] } };
     window.scrollTo(0, 0);
     return html2pdf().set(opt).from(root).outputPdf('blob').then(function (b) { root.innerHTML = ''; root.style.cssText = 'position:absolute;left:-10000px;top:0'; return b; }, function (e) { root.innerHTML = ''; root.style.cssText = 'position:absolute;left:-10000px;top:0'; throw e; });
   }
@@ -859,6 +860,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     }
     var d = document.createElement('button'); d.textContent = B('下载 PDF', 'Download PDF'); d.onclick = function () { download(blob, name); }; box.appendChild(d);
   }
+  window.__mk = function () { return makePdf(); };
   window.savePdf = function () {
     var used = usedMachines(), noId = [];
     if (!used.length) { status(B('请先填写至少一台机器的资料。', 'Enter at least one machine first.'), 'err'); return; }
