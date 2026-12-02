@@ -120,10 +120,72 @@
   .sumbox { margin-top:8px; padding:10px 12px; border-radius:8px; background:#f4f8fd; border:1px solid #cfe0f3; font-size:14px; }
   .sumbox h4 { margin:8px 0 2px; font-size:13px; color:var(--accent); } .sumbox h4:first-child { margin-top:0; }
   .sumbox ul { margin:0; padding-left:20px; } .sumbox li.fu { color:var(--bad); font-weight:600; }
+  .mtabs { position:sticky; top:0; z-index:30; display:flex; gap:6px; padding:8px 0; background:var(--bg); overflow-x:auto; }
+  .mtabs button { flex:1 0 auto; white-space:nowrap; padding:8px 12px; font-size:13px; }
+  .rpt h2.sh.mh { background:#0b5cad; color:#fff; border-left-color:#08457f; font-size:14px; padding:6px 10px; margin-top:14px; }
   @media print {
     body { background:#fff; }
     .noprint { display:none !important; }
   }
+
+  /* ===== UI refresh (CSS only: no content or behaviour changes) ===== */
+  :root { --ink:#16202e; --quiet:#667085; --line:#e4e7eb; --accent:#0f2a43; --accent2:#1f8a70; --bg:#f5f6f3; --ok:#1f8a70; --bad:#c0392b; --warn:#fbf3e0; --warnline:#c98a1b; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--bg); -webkit-font-smoothing:antialiased; letter-spacing:.01em; }
+  header, section.stage, #cert, .wrap > .card { border:1px solid var(--line); border-radius:18px; box-shadow:0 1px 2px rgba(16,32,46,.04), 0 8px 24px rgba(16,32,46,.05); }
+  header h1, .card h1 { color:var(--accent); letter-spacing:.01em; }
+  section.stage > h2, #cert h2, .wrap > .card > h2 { position:relative; font-size:17px; font-weight:700; color:var(--accent); border-bottom:1px solid var(--line); padding-bottom:10px; }
+  section.stage > h2::after, #cert h2::after, .wrap > .card > h2::after { content:''; position:absolute; left:0; bottom:-1px; width:44px; height:3px; border-radius:2px; background:var(--accent2); }
+  .step { border-bottom:1px solid #eef0f3; padding:16px 0; }
+  .no { background:transparent; color:var(--accent); border:1.5px solid var(--accent); flex:0 0 30px; height:30px; font-weight:600; font-size:13px; }
+  .body .en { color:var(--quiet); }
+  button { border-radius:10px; padding:10px 16px; border:1px solid #d5dae1; background:#fff; font-weight:500; transition:background .15s, border-color .15s, box-shadow .15s; }
+  button:hover { border-color:#b9c1cc; background:#fafbfc; }
+  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 2px 8px rgba(15,42,67,.22); }
+  button.on:hover, button.primary:hover { background:#163a5a; }
+  button[onclick="resetAll()"] { color:var(--bad); background:transparent; border-color:transparent; }
+  button[onclick="resetAll()"]:hover { background:#fbeae7; }
+  input[type=text], input[type=date], input[type=time], input[type=number], select, textarea, .machine input, .grid input, .grid select { background:#f6f7f9; border:1px solid #e1e5ea; border-radius:10px; padding:11px 12px; font-size:16px; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent2); background:#fff; box-shadow:0 0 0 3px rgba(31,138,112,.15); }
+  input[type=checkbox] { accent-color:var(--accent2); }
+  label.f, .grid label, .machine label { font-size:12.5px; font-weight:500; color:var(--quiet); letter-spacing:.02em; }
+  .machine { border-top:1px solid var(--line); }
+  .frame { border:2px dashed #c3cad4; border-radius:12px; background:#f6f7f9; }
+  .frame b { color:var(--accent); }
+  .frame.has { border:1px solid var(--line); background:#111; }
+  .slot .tabs button, .slot .tabs label.btn { border-radius:10px; }
+  .slot .tabs label.btn { border-color:#d5dae1; }
+  .note { background:var(--warn); border-left:4px solid var(--warnline); border-radius:10px; }
+  .done { background:#eef4f2; border-radius:12px; color:var(--accent); }
+  #status.ok { color:var(--ok); } #status.err { color:var(--bad); }
+  body.pdf-mode header, body.pdf-mode section.stage, body.pdf-mode #cert { box-shadow:none; }
+
+  .part { border:1px solid var(--line); border-radius:14px; background:#fcfcfb; padding:12px 14px; }
+  .badge { border-radius:10px; font-weight:600; }
+  .badge.due { background:#fbeae7; color:var(--bad); }
+  .badge.soon { background:#fbf3e0; color:#8a5a00; }
+  .badge.ok { background:#e6f3ee; color:var(--ok); }
+  .dueSum { border-radius:12px; background:#f1f3f6; }
+  .dueSum.hot { background:#fbeae7; color:var(--bad); }
+  .sumbox { border-radius:12px; background:#f6f9f8; border:1px solid #d9e9e3; }
+  .sumbox h4 { color:var(--accent2); letter-spacing:.04em; }
+  .addbtn { border-radius:12px; border:2px dashed #c3cad4; color:var(--accent2); }
+  .pitem { border-radius:12px; }
+  .orow input { margin-top:0; }
+  .sigprev img { border-radius:12px; }
+  .ovbar { border-bottom:1px solid var(--line); }
+  #prevBody { border-radius:6px; }
+  /* customer-facing report (preview and PDF) */
+  .rpt .lhead { border-bottom:2px solid #0f2a43; }
+  .rpt h1.rt { color:#0f2a43; letter-spacing:.02em; }
+  .rpt .rno { color:#667085; }
+  .rpt h2.sh { background:none; border-left:none; border-bottom:1px solid #d5dae1; padding:2px 0 5px; margin:18px 0 6px; color:#1f8a70; font-weight:700; letter-spacing:.03em; }
+  .rpt td, .rpt th { border:none; border-bottom:1px solid #e4e7eb; padding:6px 8px; }
+  .rpt th { background:none; color:#667085; font-weight:500; }
+  .rpt tr:first-child th:not(:first-child) { border-bottom:1px solid #cfd5dc; }
+  .rpt .ph img { background:#f1f3f5; border:1px solid #e4e7eb; border-radius:4px; }
+  .rpt .tag-ok { color:#1f8a70; } .rpt .tag-fu { color:#c0392b; }
+  .rpt .foot { border-top:1px solid #d5dae1; color:#667085; }
 </style>
 </head>
 <body>
@@ -145,11 +207,7 @@
 <div class="card">
   <h2><span class="bi"><span class="zh">报告资料</span> <span class="en">Report Details</span></span></h2>
   <div class="grid">
-    <label class="f"><span class="bi"><span class="zh">机器编号（文件名）</span> <span class="en">Machine ID (file name)</span></span><input type="text" data-f="f-mid" data-ph="例如 QW-WS-11857|e.g. QW-WS-11857"></label>
     <label class="f"><span class="bi"><span class="zh">服务日期（文件名）</span> <span class="en">Service date (file name)</span></span><input type="date" data-f="f-date"></label>
-    <label class="f"><span class="bi"><span class="zh">第几次服务（每月一次）</span> <span class="en">Visit number (monthly)</span></span><input type="number" min="1" inputmode="numeric" data-f="f-visit" data-ph="例如 3|e.g. 3"></label>
-    <label class="f"><span class="bi"><span class="zh">型号</span> <span class="en">Model</span></span>
-      <select data-f="f-model"><option value="">--</option><option>MW-4-750 (Mist Wizard, 750 W)</option><option>MW-4-1500 (Mist Wizard Pro, 1,500 W)</option></select></label>
     <label class="f"><span class="bi"><span class="zh">技术员</span> <span class="en">Technician</span></span><input type="text" data-f="f-tech"></label>
     <label class="f"><span class="bi"><span class="zh">客户名称</span> <span class="en">Customer</span></span><input type="text" data-f="f-cust"></label>
     <label class="f"><span class="bi"><span class="zh">客户联系人</span> <span class="en">Customer contact (PIC)</span></span><input type="text" data-f="f-pic"></label>
@@ -187,7 +245,7 @@
     <label class="tick"><input type="checkbox" data-c="t-7"><span><span class="zh">生料带、切管器、扳手</span><span class="en">PTFE tape, tube cutter, spanner</span></span></label>
     <label class="tick"><input type="checkbox" data-c="t-8"><span><span class="zh">压力表</span><span class="en">Pressure gauge</span></span></label>
     <label class="tick"><input type="checkbox" data-c="t-9"><span><span class="zh">扎带、备用管件</span><span class="en">Cable ties, spare fittings</span></span></label>
-    <div class="dueSum"></div>
+    <div class="dueSum dueAll"></div>
     <div class="slot" data-img="IMG-01" data-title="工具备件样图 · Tools and spares sample" data-internal="1"></div>
   </div></div>
 
@@ -200,6 +258,19 @@
     <span class="zh">提前通知客户负责人到访时间和试喷时间。</span>
     <span class="en">Inform the customer's contact of the visit time and the test spray time in advance.</span>
   </div></div>
+</div>
+
+<div id="machineArea">
+<div id="mtabs" class="mtabs noprint"></div>
+<div class="card" id="mcard">
+  <h2><span class="bi"><span class="zh">机器资料</span> <span class="en">Machine</span></span></h2>
+  <p class="sub" style="margin-top:8px"><span class="bi"><span class="zh">一份报告最多可填 5 台机器：点上面的“机器 1–5”切换，每台机器单独填写。下面的“到场”和“保养与检查”都是当前这台机器的内容。</span> <span class="en">One report can hold up to 5 machines: tap Machine 1–5 above to switch. “On Arrival” and “Maintenance &amp; Inspection” below belong to the selected machine.</span></span></p>
+  <div class="grid">
+    <label class="f"><span class="bi"><span class="zh">机器编号（文件名）</span> <span class="en">Machine ID (file name)</span></span><input type="text" data-f="f-mid" data-ph="例如 QW-WS-11857|e.g. QW-WS-11857"></label>
+    <label class="f"><span class="bi"><span class="zh">第几次服务（每月一次）</span> <span class="en">Visit number (monthly)</span></span><input type="number" min="1" inputmode="numeric" data-f="f-visit" data-ph="例如 3|e.g. 3"></label>
+    <label class="f"><span class="bi"><span class="zh">型号</span> <span class="en">Model</span></span>
+      <select data-f="f-model"><option value="">--</option><option>MW-4-750 (Mist Wizard, 750 W)</option><option>MW-4-1500 (Mist Wizard Pro, 1,500 W)</option></select></label>
+  </div>
 </div>
 
 <!-- 二、到场 -->
@@ -287,18 +358,19 @@
     <div class="grid"><label class="f"><span class="bi"><span class="zh">喷雾</span> <span class="en">Mist</span></span><select data-f="s-even"><option value="">--</option><option value="ok" data-bi="均匀|Even">均匀 Even</option><option value="fu" data-bi="需跟进|Follow-up">需跟进 Follow-up</option></select></label><label class="f"><span class="bi"><span class="zh">漏水</span> <span class="en">Leaks</span></span><select data-f="s-leak"><option value="">--</option><option value="ok" data-bi="无漏水|None">无漏水 None</option><option value="fu" data-bi="有漏水|Leak found">有漏水 Leak found</option></select></label></div>
     <div class="slot" data-img="IMG-05" data-title="试喷 · Test spray"></div>
   </div></div>
+<div class="step"><div class="no">12</div><div class="body">
+    <span class="zh">下面的总结由系统根据这台机器的记录自动生成，不用再填，只需补充备注。</span>
+    <span class="en">The summary below is generated from this machine's records. No need to enter it again, just add remarks.</span>
+    <div id="autoSum" class="sumbox"></div>
+    <label class="f" style="margin-top:8px"><span class="bi"><span class="zh">备注</span> <span class="en">Remarks</span></span><textarea data-f="w-issues"></textarea></label>
+  </div></div>
+</div>
 </div>
 
 <!-- 六、收尾 -->
 <div class="card">
   <h2><span class="bi"><span class="zh">四、收尾</span> <span class="en">Wrap-up</span></span></h2>
   <div class="step"><div class="no">1</div><div class="body">
-    <span class="zh">下面的总结由系统根据上面的记录自动生成，不用再填，只需补充备注。</span>
-    <span class="en">The summary below is generated from the records above. No need to enter it again, just add remarks.</span>
-    <div id="autoSum" class="sumbox"></div>
-    <label class="f" style="margin-top:8px"><span class="bi"><span class="zh">备注</span> <span class="en">Remarks</span></span><textarea data-f="w-issues"></textarea></label>
-  </div></div>
-  <div class="step"><div class="no">2</div><div class="body">
     <span class="zh">点击“点击签名”，手机会全屏，让客户在全屏上签名，再写上名字和日期。</span>
     <span class="en">Tap “Tap to sign”. The screen goes full-size for the customer to sign, then enter their name and date.</span>
     <div id="sigBox" class="sigprev"></div>
@@ -307,9 +379,9 @@
       <label class="f"><span class="bi"><span class="zh">日期</span> <span class="en">Date</span></span><input type="date" data-f="w-custdate"></label>
     </div>
   </div></div>
-  <div class="step"><div class="no">3</div><div class="body">
-    <span class="zh">保存 PDF，文件名是“机器编号_服务日期”，存到公司 OneDrive。</span>
-    <span class="en">Save the PDF, named “Machine ID_service date”, to the company OneDrive.</span>
+  <div class="step"><div class="no">2</div><div class="body">
+    <span class="zh">预览确认后保存 PDF，文件名是“机器编号_服务日期”（多台机器就把编号连在一起），存到公司 OneDrive。</span>
+    <span class="en">Preview, then save the PDF, named “Machine ID_service date” (several machines: the IDs joined together), to the company OneDrive.</span>
   </div></div>
 </div>
 
@@ -357,7 +429,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
 
 <script>
 (function () {
-  var slots = {};
+  var slots = {}, MA = document.getElementById('machineArea'), NM = 5, machines = [], cur = 0, building = false, others = [{ n: '', q: '' }];
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -404,12 +476,62 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     { key: 'nozzle', zh: '喷嘴', en: 'Nozzles', months: 6 },
     { key: 'oil', zh: '泵油', en: 'Pump oil', months: 12 }
   ];
-  function partInfo(p) {
-    var v = parseInt(val('f-visit'), 10) || 0, m = p.months, rep = chk('p-' + p.key + '-rep');
-    var due = v > 0 && v % m === 0, nextV = v > 0 ? (Math.floor(v / m) + 1) * m : 0, svc = val('f-date');
+  function partInfoM(p, m) {
+    var v = parseInt(m.f['f-visit'], 10) || 0, mo = p.months, rep = !!m.c['p-' + p.key + '-rep'], svc = val('f-date');
+    var due = v > 0 && v % mo === 0, nextV = v > 0 ? (Math.floor(v / mo) + 1) * mo : 0;
     return { v: v, rep: rep, isDue: due, nextV: nextV, nextDate: (v > 0 && svc) ? addMonths(svc, nextV - v) : '' };
   }
+  function partInfo(p) { var f = {}, c = {}; f['f-visit'] = val('f-visit'); c['p-' + p.key + '-rep'] = chk('p-' + p.key + '-rep'); return partInfoM(p, { f: f, c: c }); }
   function nextTxt(i) { return B('第 ' + i.nextV + ' 次服务' + (i.nextDate ? '（约 ' + i.nextDate + '）' : ''), 'Visit ' + i.nextV + (i.nextDate ? ' (approx. ' + i.nextDate + ')' : '')); }
+  for (var mi = 0; mi < NM; mi++) machines.push({ f: {}, c: {}, ph: {}, others: [{ n: '', q: '' }] });
+  function storeMachine() {
+    var m = machines[cur]; m.f = {}; m.c = {}; m.ph = {};
+    $$('[data-f]', MA).forEach(function (e) { m.f[e.getAttribute('data-f')] = e.value; });
+    $$('[data-c]', MA).forEach(function (e) { m.c[e.getAttribute('data-c')] = e.checked; });
+    Object.keys(slots).forEach(function (id) { if (slots[id].machine && slots[id].photos.length) m.ph[id] = slots[id].photos.slice(); });
+    m.others = others.map(function (o) { return { n: o.n, q: o.q }; });
+  }
+  function loadMachine(i) {
+    cur = i; var m = machines[i];
+    $$('[data-f]', MA).forEach(function (e) { var v = m.f[e.getAttribute('data-f')]; e.value = v != null ? v : ''; });
+    $$('[data-c]', MA).forEach(function (e) { e.checked = !!m.c[e.getAttribute('data-c')]; });
+    Object.keys(slots).forEach(function (id) { var st = slots[id]; if (st.machine) { st.photos = (m.ph[id] || []).slice(); st.mode = st.photos.length ? 'mine' : 'sample'; render(st); } });
+    others = (m.others && m.others.length) ? m.others.map(function (o) { return { n: o.n, q: o.q }; }) : [{ n: '', q: '' }];
+    renderOthers(); updateDue();
+  }
+  function mHas(m) {
+    var k; for (k in m.f) if (m.f[k]) return true; for (k in m.c) if (m.c[k]) return true; for (k in m.ph) if (m.ph[k].length) return true;
+    return (m.others || []).some(function (o) { return (o.n || '').trim(); });
+  }
+  function usedMachines() { storeMachine(); return machines.map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return mHas(x.m); }); }
+  function eachMachine(fn) {
+    var orig = cur; storeMachine(); building = true;
+    try { machines.forEach(function (m, i) { if (!mHas(m)) return; loadMachine(i); fn(i); }); }
+    finally { loadMachine(orig); building = false; }
+  }
+  window.switchMachine = function (i) { storeMachine(); loadMachine(i); save(); };
+  function renderTabs() {
+    storeMachine();
+    var html = machines.map(function (m, i) {
+      var id = (m.f['f-mid'] || '').trim(), lab = B('机器 ', 'Machine ') + (i + 1) + (id ? ' · ' + esc(id.length > 9 ? id.slice(-9) : id) : '');
+      return '<button type="button" class="' + (i === cur ? 'on' : '') + '" data-mi="' + i + '">' + lab + '</button>';
+    }).join('');
+    var T = $('#mtabs'); if (T.getAttribute('data-h') === html) return;
+    T.setAttribute('data-h', html); T.innerHTML = html;
+  }
+  $('#mtabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-mi]'); if (b) window.switchMachine(+b.getAttribute('data-mi')); });
+  function renderDueAll() {
+    var rows = [], any = false;
+    machines.forEach(function (m, i) {
+      if (!mHas(m)) return;
+      var v = parseInt(m.f['f-visit'], 10) || 0, names = PARTS.filter(function (p) { return partInfoM(p, m).isDue; }).map(function (p) { return B(p.zh, p.en); });
+      if (names.length) any = true;
+      rows.push(B('机器 ', 'Machine ') + (i + 1) + (m.f['f-mid'] ? ' (' + m.f['f-mid'] + ')' : '') + ': ' + (!v ? B('请先填写第几次服务', 'enter the visit number') : names.length ? names.join(SEP()) : B('没有周期零件要换', 'no scheduled part due')));
+    });
+    var el = $('.dueAll');
+    el.innerHTML = rows.length ? rows.map(esc).join('<br>') : esc(B('填写机器资料后，这里显示每台机器本次要换的零件。', 'Once machine details are entered, the parts due for each machine show here.'));
+    el.classList.toggle('hot', any);
+  }
   function updateDue() {
     var due = [], v = parseInt(val('f-visit'), 10) || 0;
     PARTS.forEach(function (p) {
@@ -427,13 +549,15 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       : B('本次（第 ' + v + ' 次服务）没有周期零件要换', 'No scheduled part is due this visit (visit ' + v + ')');
     $('#slot-chem').style.display = chk('m-chem') ? '' : 'none';
     if (window.renderSummary) window.renderSummary();
-    $$('.dueSum').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
-    var mid = val('f-mid'), d = val('f-date');
+    $$('.dueSum:not(.dueAll)').forEach(function (e) { e.textContent = t; e.classList.toggle('hot', due.length > 0); });
+    renderDueAll(); renderTabs();
+    var mid = mids().length, d = val('f-date');
     $('#rnoHint').textContent = (mid && d) ? B('报告编号：', 'Report No.: ') + reportNo() + '\u00a0\u00a0' + B('文件名：', 'File: ') + fileName() : '';
   }
   function dstr(d) { return d ? d.replace(/-/g, '') : ''; }
-  function reportNo() { return 'SR-' + safeName(val('f-mid')) + '-' + dstr(val('f-date')); }
-  function fileName() { return safeName(val('f-mid')) + '_' + val('f-date') + '.pdf'; }
+  function mids() { storeMachine(); return machines.filter(mHas).map(function (m) { return safeName(m.f['f-mid'] || ''); }).filter(Boolean); }
+  function reportNo() { var a = mids(); return 'SR-' + (a[0] || '') + '-' + dstr(val('f-date')) + (a.length > 1 ? '-' + a.length + 'M' : ''); }
+  function fileName() { return mids().join('_') + '_' + val('f-date') + '.pdf'; }
 
   /* ---------- photo slots ---------- */
   function shrink(file, cb, max, q) {
@@ -453,7 +577,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     r.readAsDataURL(file);
   }
   function buildSlot(el) {
-    var st = { id: el.getAttribute('data-img'), title: el.getAttribute('data-title'), internal: !!el.getAttribute('data-internal'), optional: !!el.getAttribute('data-optional'), max: +(el.getAttribute('data-max') || 1), mode: 'sample', photos: [], el: el };
+    var st = { id: el.getAttribute('data-img'), title: el.getAttribute('data-title'), internal: !!el.getAttribute('data-internal'), optional: !!el.getAttribute('data-optional'), max: +(el.getAttribute('data-max') || 1), mode: 'sample', photos: [], machine: MA.contains(el), el: el };
     slots[st.id] = st; render(st);
   }
   function render(st) {
@@ -483,7 +607,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     });
     save();
   }
-  window.__relang = function () { Object.keys(slots).forEach(function (id) { render(slots[id]); }); renderSig(); renderOthers(); updateDue(); if ($('#status').getAttribute('data-tip') && window.__tip) window.__tip(); };
+  window.__relang = function () { Object.keys(slots).forEach(function (id) { render(slots[id]); }); renderTabs(); renderSig(); renderOthers(); updateDue(); if ($('#status').getAttribute('data-tip') && window.__tip) window.__tip(); };
   $$('.slot[data-img]').forEach(buildSlot);
 
   /* ---------- signature (full-screen) ---------- */
@@ -534,7 +658,6 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   renderSig();
 
   /* ---------- other parts rows ---------- */
-  var others = [{ n: '', q: '' }];
   function renderOthers() {
     $('#otherRows').innerHTML = others.map(function (o, i) {
       return '<div class="orow"><input type="text" data-oi="' + i + '" data-k="n" value="' + esc(o.n) + '" placeholder="' + B('零件名称', 'Part name') + '"><input type="number" min="0" inputmode="numeric" data-oi="' + i + '" data-k="q" value="' + esc(o.q) + '" placeholder="' + B('数量', 'Qty') + '"><button type="button" class="noprint" data-orm="' + i + '">×</button></div>';
@@ -585,13 +708,14 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
 
   var ready = false, timer = null;
   function collect() {
+    storeMachine();
     var f = {}, c = {}, ph = {};
-    $$('[data-f]').forEach(function (e) { f[e.getAttribute('data-f')] = e.value; });
-    $$('[data-c]').forEach(function (e) { c[e.getAttribute('data-c')] = e.checked; });
-    Object.keys(slots).forEach(function (id) { if (slots[id].photos.length) ph[id] = slots[id].photos; });
-    return { f: f, c: c, photos: ph, sig: sigImg, others: others, lang: LANG };
+    $$('[data-f]').forEach(function (e) { if (!MA.contains(e)) f[e.getAttribute('data-f')] = e.value; });
+    $$('[data-c]').forEach(function (e) { if (!MA.contains(e)) c[e.getAttribute('data-c')] = e.checked; });
+    Object.keys(slots).forEach(function (id) { if (!slots[id].machine && slots[id].photos.length) ph[id] = slots[id].photos; });
+    return { f: f, c: c, photos: ph, sig: sigImg, machines: machines, cur: cur, lang: LANG };
   }
-  function save() { if (!ready) return; clearTimeout(timer); timer = setTimeout(function () { idbSet('draft-sr', collect()).catch(function () {}); }, 400); }
+  function save() { if (!ready || building) return; clearTimeout(timer); timer = setTimeout(function () { idbSet('draft-sr', collect()).catch(function () {}); }, 400); }
   document.addEventListener('input', function () { updateDue(); save(); });
   document.addEventListener('change', function () { updateDue(); save(); });
 
@@ -602,15 +726,24 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { var v = d.photos[id]; slots[id].photos = Array.isArray(v) ? v : [v]; slots[id].mode = 'mine'; render(slots[id]); } });
     if (d.lang && d.lang !== 'both') window.setLang(d.lang);
     if (d.sig) { sigImg = d.sig; renderSig(); }
-    if (d.others && d.others.length) { others = d.others; renderOthers(); }
+    if (d.machines && d.machines.length) {
+      machines = d.machines.slice(0, NM); while (machines.length < NM) machines.push({ f: {}, c: {}, ph: {}, others: [{ n: '', q: '' }] });
+      loadMachine(Math.min(d.cur || 0, NM - 1));
+    } else {
+      /* old single-machine draft: everything lives in the form now */
+      Object.keys(d.photos || {}).forEach(function (id) { if (slots[id]) { var v = d.photos[id]; slots[id].photos = Array.isArray(v) ? v : [v]; slots[id].mode = 'mine'; render(slots[id]); } });
+      if (d.others && d.others.length) { others = d.others; renderOthers(); }
+      cur = 0; storeMachine();
+    }
   }).catch(function () {}).then(function () { ready = true; updateDue(); });
 
   window.resetAll = function () {
-    if (!confirm(B('清空这份报告的所有内容，开始下一份？', 'Clear everything in this report and start the next one?', true))) return;
-    $$('[data-f]').forEach(function (e) { if (!e.getAttribute('data-keep')) e.value = ''; });
+    if (!confirm(B('清空这份报告的所有内容（包括全部 5 台机器），开始下一份？', 'Clear everything in this report (all 5 machines) and start the next one?', true))) return;
+    $$('[data-f]').forEach(function (e) { e.value = ''; });
     $$('[data-c]').forEach(function (e) { e.checked = false; });
+    machines = []; for (var k = 0; k < NM; k++) machines.push({ f: {}, c: {}, ph: {}, others: [{ n: '', q: '' }] });
     Object.keys(slots).forEach(function (id) { slots[id].photos = []; slots[id].mode = 'sample'; render(slots[id]); });
-    others = [{ n: '', q: '' }]; renderOthers(); window.clearSig(); updateDue(); status(''); $('#shareBox').innerHTML = ''; save();
+    cur = 0; others = [{ n: '', q: '' }]; renderOthers(); window.clearSig(); updateDue(); status(''); $('#shareBox').innerHTML = ''; save();
   };
 
   /* ---------- formal report ---------- */
@@ -623,17 +756,10 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
   function tr(th, td) { return '<tr><th>' + th + '</th><td>' + (td === '' || td == null ? '-' : td) + '</td></tr>'; }
   function noteOf(id) { return val(id + '-n') ? '\u00a0\u00a0' + esc(val(id + '-n')) : ''; }
 
-  function buildReport() {
-    var h = '';
-    h += '<div class="lhead"><img src="' + LOGO + '"><div><div class="co">Bentz Jaz Singapore Pte Ltd</div><div class="ct">48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586<br>Tel: +65 6841 2986 &nbsp;&nbsp; Fax: +65 6841 2026<br>Email: sales@bentzjaz.com &nbsp;&nbsp; Website: www.bentzjaz.com.sg</div></div></div>';
-    h += '<h1 class="rt">' + B('服务报告', 'SERVICE REPORT') + '</h1><div class="rno">' + B('报告编号：', 'Report No.: ') + esc(val('f-mid') && val('f-date') ? reportNo() : '-') + '</div>';
-
-    h += '<h2 class="sh">' + B('客户与机器资料', 'Customer and Machine') + '</h2><table>' +
-      tr(B('客户', 'Customer'), esc(val('f-cust'))) + tr(B('服务地点', 'Site'), esc(val('f-site'))) + tr(B('客户联系人', 'Contact'), esc(val('f-pic'))) +
-      tr(B('机器编号', 'Machine ID'), esc(val('f-mid'))) + tr(B('型号', 'Model'), esc(val('f-model'))) +
-      tr(B('服务日期', 'Service date'), esc(val('f-date'))) + tr(B('第几次服务', 'Visit number'), esc(val('f-visit'))) +
-      tr(B('到达 / 离开', 'Arrival / Departure'), esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
-      tr(B('技术员', 'Technician'), esc(val('f-tech'))) + '</table>';
+  function machHtml(n, multi, first) {
+    var h = '<div class="mach' + (first ? '' : ' next') + '">';
+    if (multi) h += '<h2 class="sh mh">' + B('机器 ', 'Machine ') + n + (val('f-mid') ? ' · ' + esc(val('f-mid')) : '') + '</h2>';
+    h += '<table>' + tr(B('机器编号', 'Machine ID'), esc(val('f-mid'))) + tr(B('型号', 'Model'), esc(val('f-model'))) + tr(B('第几次服务', 'Visit number'), esc(val('f-visit'))) + '</table>';
 
     h += '<h2 class="sh">' + B('读数', 'Readings') + '</h2><table>' +
       tr(B('压力', 'Pressure'), esc(val('r-press'))) + tr(B('累计运行时间', 'Run time (min)'), esc(val('r-hours'))) + tr(B('保养计时', 'Maintenance timer'), esc(val('r-mtimer'))) +
@@ -653,7 +779,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
         return '<tr><td>' + B(p.zh, p.en) + '</td><td>' + iv + '</td><td>' + (i.rep ? B('已更换', 'Replaced') : '<span class="tag-fu">' + B('到期未更换', 'Due, not replaced') + '</span>') + '</td><td>' + (i.v ? nextTxt(i) : '-') + '</td></tr>';
       }).join('') + '</table>';
 
-    h += '<table style="margin-top:6px">' + tr(B('个别处理的喷嘴数量', 'Nozzles handled individually'), esc(val('m-nozcount')) + (val('m-noznote') ? '\u00a0\u00a0' + esc(val('m-noznote')) : '')) + tr(B('其他更换零件', 'Other parts replaced'), othersList().map(function (o) { return esc(o.n) + (o.q ? ' × ' + esc(o.q) : ''); }).join('<br>')) + '</table>';
+    h += '<table style="margin-top:6px">' + tr(B('个别处理的喷嘴数量', 'Nozzles handled individually'), esc(val('m-nozcount')) + (val('m-noznote') ? '  ' + esc(val('m-noznote')) : '')) + tr(B('其他更换零件', 'Other parts replaced'), othersList().map(function (o) { return esc(o.n) + (o.q ? ' × ' + esc(o.q) : ''); }).join('<br>')) + '</table>';
 
     h += '<h2 class="sh">' + B('试喷与检查', 'Test Spray and Checks') + '</h2><table>' +
       tr(B('已通知客户', 'Customer informed'), chk('s-notified') ? B('是', 'Yes') : '-') +
@@ -667,14 +793,26 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
       tr(B('需跟进', 'Follow-up'), sm.fu.length ? sm.fu.map(function (x) { return '<span class="tag-fu">' + esc(x) + '</span>'; }).join('<br>') : B('未发现需要跟进的问题', 'No issues requiring follow-up')) +
       tr(B('备注', 'Remarks'), esc(val('w-issues')).replace(/\n/g, '<br>')) + '</table>';
 
-    var ph = []; Object.keys(slots).forEach(function (id) { if (!slots[id].internal) slots[id].photos.forEach(function (u, i) { ph.push({ u: u, c: id + (slots[id].photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + pick(slots[id].title) }); }); });
+    var ph = []; Object.keys(slots).forEach(function (id) { var st = slots[id]; if (st.machine && !st.internal) st.photos.forEach(function (u, i) { ph.push({ u: u, c: id + (st.photos.length > 1 ? '-' + (i + 1) : '') + ' · ' + pick(st.title) }); }); });
     if (ph.length) h += '<h2 class="sh">' + B('照片', 'Photos') + '</h2><div class="ph">' + ph.map(function (x) { return '<div><img src="' + x.u + '"><span>' + esc(x.c) + '</span></div>'; }).join('') + '</div>';
+    return h + '</div>';
+  }
 
+  function buildReport() {
+    var h = '';
+    h += '<div class="lhead"><img src="' + LOGO + '"><div><div class="co">Bentz Jaz Singapore Pte Ltd</div><div class="ct">48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586<br>Tel: +65 6841 2986 &nbsp;&nbsp; Fax: +65 6841 2026<br>Email: sales@bentzjaz.com &nbsp;&nbsp; Website: www.bentzjaz.com.sg</div></div></div>';
+    h += '<h1 class="rt">' + B('服务报告', 'SERVICE REPORT') + '</h1><div class="rno">' + B('报告编号：', 'Report No.: ') + esc(mids().length && val('f-date') ? reportNo() : '-') + '</div>';
+    h += '<h2 class="sh">' + B('客户与服务资料', 'Customer and Service') + '</h2><table>' +
+      tr(B('客户', 'Customer'), esc(val('f-cust'))) + tr(B('服务地点', 'Site'), esc(val('f-site'))) + tr(B('客户联系人', 'Contact'), esc(val('f-pic'))) +
+      tr(B('服务日期', 'Service date'), esc(val('f-date'))) +
+      tr(B('到达 / 离开', 'Arrival / Departure'), esc((val('f-arr') || '-') + ' / ' + (val('f-dep') || '-'))) +
+      tr(B('技术员', 'Technician'), esc(val('f-tech'))) + tr(B('机器数量', 'Machines serviced'), String(usedMachines().length)) + '</table>';
+    var count = usedMachines().length, k = 0;
+    eachMachine(function (i) { k++; h += machHtml(i + 1, count > 1, k === 1); });
     h += '<h2 class="sh avoid">' + B('确认', 'Acknowledgement') + '</h2><table class="avoid">' +
       tr(B('技术员', 'Technician'), esc(val('f-tech'))) +
       '<tr><th>' + B('客户签名', 'Customer signature') + '</th><td class="sig">' + (sigData() ? '<img src="' + sigData() + '">' : '-') + '</td></tr>' +
       tr(B('客户姓名', 'Customer name'), esc(val('w-custname'))) + tr(B('日期', 'Date'), esc(val('w-custdate'))) + '</table>';
-
     h += '<div class="foot">Bentz Jaz Singapore Pte Ltd · 48 Toh Guan Road East, #06-139 Enterprise Hub, Singapore 608586 · +65 6841 2986 · sales@bentzjaz.com</div>';
     return h;
   }
@@ -702,7 +840,7 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     var opt = { margin: [10, 10, 12, 10], image: { type: 'jpeg', quality: 0.92 },
       html2canvas: { scale: 1.5, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 720 },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-      pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', '.ph div', '.avoid', '.lhead'] } };
+      pagebreak: { mode: ['css', 'legacy'], before: '.mach.next', avoid: ['tr', '.ph div', '.avoid', '.lhead'] } };
     window.scrollTo(0, 0);
     return html2pdf().set(opt).from(root).outputPdf('blob').then(function (b) { root.innerHTML = ''; root.style.cssText = 'position:absolute;left:-10000px;top:0'; return b; }, function (e) { root.innerHTML = ''; root.style.cssText = 'position:absolute;left:-10000px;top:0'; throw e; });
   }
@@ -722,16 +860,23 @@ var LOGO = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ8AAACeCAYAAAAsR9hFAA
     var d = document.createElement('button'); d.textContent = B('下载 PDF', 'Download PDF'); d.onclick = function () { download(blob, name); }; box.appendChild(d);
   }
   window.savePdf = function () {
-    if (!val('f-mid').trim() || !val('f-date')) { status(B('请先填写机器编号和服务日期。', 'Enter the Machine ID and service date first.'), 'err'); return; }
+    var used = usedMachines(), noId = [];
+    if (!used.length) { status(B('请先填写至少一台机器的资料。', 'Enter at least one machine first.'), 'err'); return; }
+    used.forEach(function (x) { if (!(x.m.f['f-mid'] || '').trim()) noId.push(x.i + 1); });
+    if (noId.length) { status(B('请填写机器编号：机器 ', 'Enter the Machine ID for machine ') + noId.join(', '), 'err'); return; }
+    if (!val('f-date')) { status(B('请先填写服务日期。', 'Enter the service date first.'), 'err'); return; }
     var warn = [];
-    if (!parseInt(val('f-visit'), 10)) warn.push(B('第几次服务', 'Visit number'));
-    PARTS.forEach(function (p, k) { var i = partInfo(p), id = ['IMG-07', 'IMG-08', 'IMG-09'][k]; if (i.isDue && !i.rep) warn.push(B('本次到期的' + p.zh + '还没有打勾“已更换”', p.en + ' is due but not ticked as replaced')); if (i.rep && !slots[id].photos.length) warn.push(B(p.zh + '更换的证明照片 ', 'Proof photo for ' + p.en + ' ') + id); });
-    if (chk('m-chem') && !slots['IMG-06'].photos.length) warn.push(B('药剂添加照片 IMG-06', 'Chemical photo IMG-06'));
+    eachMachine(function (i) {
+      var pre = B('机器 ' + (i + 1) + '：', 'Machine ' + (i + 1) + ': ');
+      if (!parseInt(val('f-visit'), 10)) warn.push(pre + B('第几次服务', 'Visit number'));
+      PARTS.forEach(function (p, k) { var inf = partInfo(p), id = ['IMG-07', 'IMG-08', 'IMG-09'][k]; if (inf.isDue && !inf.rep) warn.push(pre + B('本次到期的' + p.zh + '还没有打勾“已更换”', p.en + ' is due but not ticked as replaced')); if (inf.rep && !slots[id].photos.length) warn.push(pre + B(p.zh + '更换的证明照片 ', 'Proof photo for ' + p.en + ' ') + id); });
+      if (chk('m-chem') && !slots['IMG-06'].photos.length) warn.push(pre + B('药剂添加照片 IMG-06', 'Chemical photo IMG-06'));
+      var missing = Object.keys(slots).filter(function (id) { return slots[id].machine && !slots[id].photos.length && !slots[id].internal && !slots[id].optional; });
+      if (missing.length) warn.push(pre + B('照片：', 'Photos: ') + missing.join(', '));
+    });
     if (!sigData()) warn.push(B('客户签名', 'Customer signature'));
     if (!val('w-custname').trim()) warn.push(B('客户姓名', 'Customer name'));
     if (!val('f-cust').trim()) warn.push(B('客户名称', 'Customer'));
-    var missing = Object.keys(slots).filter(function (id) { return !slots[id].photos.length && !slots[id].internal && !slots[id].optional; });
-    if (missing.length) warn.push(B('照片：', 'Photos: ') + missing.join(', '));
     if (warn.length && !confirm(B('以下内容还没有填写：', 'The following are missing:') + '\n' + warn.join('\n') + '\n\n' + B('仍然保存 PDF？', 'Save the PDF anyway?'))) return;
 
     var name = fileName(), btn = $('#b-save');
